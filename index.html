@@ -245,7 +245,7 @@
       <!-- 性别与晚子时规则 -->
       <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 mb-5">
         <div>
-          <label class="block text-xs text-stone-500 dark:text-stone-400 mb-1">性别（用于推算当下大运阶段）<span class="text-rose-500">*</span></label>
+          <label class="block text-xs text-stone-500 dark:text-stone-400 mb-1">性别（用于推算大运顺逆与遇缘岁数区间）<span class="text-rose-500">*</span></label>
           <div class="grid grid-cols-2 gap-2">
             <button type="button" id="btnMale" onclick="setGender('male')"
               class="py-2.5 rounded-xl text-sm font-medium transition-all border">男（乾造）</button>
@@ -310,8 +310,8 @@
     <!-- ==================== 结果总容器（初始严格隐藏） ==================== -->
     <div id="exportContainer" class="space-y-6 hidden">
 
-      <!-- ==================== 板块一：精简四柱因缘底色（关联展示，不喧宾夺主） ==================== -->
-      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-5">
+      <!-- ==================== 板块一：精简四柱因缘底色 + 展开关联因缘信号说明 ==================== -->
+      <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-3.5">
           <h2 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
             <span class="text-sandal-500">◈</span> 现前因缘简盘（关联锚点）
@@ -325,11 +325,11 @@
         <!-- 紧凑四柱条 -->
         <div id="compactPillarsGrid" class="grid grid-cols-4 gap-2 sm:gap-3 mb-3.5"></div>
 
-        <!-- 紧凑五行占比 + 关联因缘标签（仅展示与修学相关的关键特征） -->
-        <div id="compactBaziSummary" class="p-3.5 rounded-2xl bg-ivory/80 dark:bg-stone-800/55 border border-warmborder/80 dark:border-warmborder-dark text-xs sm:text-sm space-y-2"></div>
+        <!-- 紧凑五行占比 + 关联因缘信号详细展开解读 -->
+        <div id="compactBaziSummary" class="p-3.5 sm:p-4 rounded-2xl bg-ivory/80 dark:bg-stone-800/55 border border-warmborder/80 dark:border-warmborder-dark text-xs sm:text-sm space-y-2.5"></div>
       </section>
 
-      <!-- ==================== 板块二：当下心性根器与五维修学图谱（核心主角） ==================== -->
+      <!-- ==================== 板块二：当下心性根器、综合契机总评与遇缘岁数区间 ==================== -->
       <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-4">
           <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
@@ -338,59 +338,82 @@
           <span id="rootTierBadge" class="text-xs font-semibold px-3 py-1 rounded-full"></span>
         </div>
 
-        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-center mb-5">
-          <!-- 五维心性雷达图 SVG -->
-          <div class="md:col-span-5 flex flex-col items-center justify-center p-3 rounded-2xl bg-ivory/65 dark:bg-stone-800/45 border border-warmborder/80 dark:border-warmborder-dark">
+        <!-- 新增：综合佛学修学契机总评 + 遇缘推测岁数区间 -->
+        <div id="overallAffinityBanner" class="mb-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-zen-50/90 via-ivory/75 to-sandal-50/85 dark:from-zen-900/35 dark:via-stone-800/60 dark:to-sandal-700/20 border border-zen-200/80 dark:border-zen-800/70"></div>
+
+        <!-- 五维心性雷达图 + 顺性维度详解与对治习气 -->
+        <div class="grid grid-cols-1 md:grid-cols-12 gap-5 items-start mb-4">
+          <div class="md:col-span-5 flex flex-col items-center justify-center p-3.5 rounded-2xl bg-ivory/65 dark:bg-stone-800/45 border border-warmborder/80 dark:border-warmborder-dark">
             <div id="radarChartWrap" class="w-full max-w-[260px]"></div>
             <div class="text-[11px] text-stone-400 dark:text-stone-500 mt-1">五维先天心性根器分布（满分 100）</div>
+            <!-- 五维完整释义小折叠 -->
+            <button type="button" onclick="toggleDimLegend()"
+              class="no-print mt-2.5 text-[11px] text-zen-700 dark:text-sandal-300 hover:underline flex items-center gap-1">
+              <span id="dimLegendBtnText">查看全部五维含义说明</span>
+              <span id="dimLegendArrow" class="inline-block transition-transform">▼</span>
+            </button>
+            <div id="dimLegendBox" class="hidden mt-2.5 pt-2.5 border-t border-warmborder/70 dark:border-warmborder-dark w-full space-y-1.5 text-[11px] text-stone-600 dark:text-stone-300 leading-relaxed text-left"></div>
           </div>
 
-          <!-- 根器解析、顺性特质与对治习气 -->
+          <!-- 根器解析、顺性维度详细解释与对治习气 -->
           <div id="rootInsightWrap" class="md:col-span-7 space-y-3"></div>
         </div>
 
-        <!-- 若判定为“尘缘正浓 / 根器暂浅”时的醒目前置温和引导 -->
+        <!-- 尘缘正浓 / 培福先行时的温和前置引导 -->
         <div id="meritFirstSpotlight" class="hidden p-4 rounded-2xl bg-gradient-to-r from-amber-50/90 via-sandal-50/90 to-ivory dark:from-amber-950/35 dark:via-sandal-700/20 dark:to-card-dark border border-sandal-400/50 dark:border-sandal-700/70"></div>
       </section>
 
-      <!-- ==================== 板块三：三大传承契合度 · 宗派入门与乘次切入 ==================== -->
+      <!-- ==================== 板块三：三大传承宗派入门指南（上下顺次，无百分比） ==================== -->
       <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
           <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-zen-600 dark:text-sandal-400">◆</span> 三大传承契合与宗派入门指南
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> 三大传承契机与宗派入门指南
           </h2>
-          <span class="text-xs text-stone-500 dark:text-stone-400">法门平等，无分高下，唯论应机</span>
+          <span class="text-xs text-stone-500 dark:text-stone-400">上下顺次仅作应机参考 · 皆可依止修学</span>
         </div>
         <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">
-          综合评估您的认知顺性（45%）、习气对治需求（35%）及现前因缘节律（20%），横跨<strong>南传上座部、汉传大乘、藏传金刚乘</strong>三大法脉为您匹配最易相应的入门路径。
+          综合观照您的认知顺性、习气对治需求与现前因缘，以下按相应顺次为您分别呈现<strong>南传、汉传、藏传</strong>三大传承中最契合您的主流宗派与法门方向。无论您身处何地、便于亲近哪一传承，均可直接择相应法门安心入门。
         </p>
 
-        <!-- 三大传承契合度横向对比条 -->
-        <div id="traditionBarsWrap" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 mb-5"></div>
-
-        <!-- 主契入门法脉 + 辅助圆融法脉 -->
-        <div id="schoolsCardsWrap" class="space-y-3.5 mb-5"></div>
+        <!-- 三大传承上下顺次展开卡片（不展示百分比数字） -->
+        <div id="threeTraditionsCardsWrap" class="space-y-4 mb-5"></div>
 
         <!-- 当下契合乘次 / 修学重心 -->
-        <div id="vehicleGuidanceWrap" class="p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-zen-50/90 via-ivory/70 to-sandal-50/70 dark:from-zen-900/35 dark:via-stone-800/55 dark:to-card-dark border border-zen-200 dark:border-zen-800/70"></div>
+        <div id="vehicleGuidanceWrap" class="mb-5 p-4 sm:p-5 rounded-2xl bg-gradient-to-br from-zen-50/90 via-ivory/70 to-sandal-50/70 dark:from-zen-900/35 dark:via-stone-800/55 dark:to-card-dark border border-zen-200 dark:border-zen-800/70"></div>
+
+        <!-- 新增：方便法门与三法印核心正见说明 -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-sandal-50/85 dark:bg-sandal-700/20 border border-sandal-200/80 dark:border-sandal-700/60 space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-7">
+          <div class="font-serif font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
+            <span class="text-sandal-600 dark:text-sandal-300">✦</span> 诸派同源：方便法门与三法印正见
+          </div>
+          <p>佛法本无高下优劣之分，只是佛陀当年依照不同时代因缘、地域环境与大众根器，施设种种「方便法门」，因此在流传演变中呈现出各具特色的形相与仪轨：</p>
+          <ul class="list-disc pl-5 space-y-1 text-stone-600 dark:text-stone-300">
+            <li><strong class="text-stone-800 dark:text-stone-100">南传佛教（上座部）：</strong>保留并吸收了古印度及东南亚当地地理气候与生活习俗，风貌质朴简明，重禅修实证与日常戒行；</li>
+            <li><strong class="text-stone-800 dark:text-stone-100">藏传佛教（金刚乘）：</strong>在雪域高原弘传过程中吸收了当地原始苯教的文化色彩与艺术表达，善用观想、念诵与次第严密的实修体系；</li>
+            <li><strong class="text-stone-800 dark:text-stone-100">汉传佛教（大乘）：</strong>传入中土后深深融合了老子道家的自然清净与孔子儒家的中庸伦理，化育出禅、净、台、贤等圆融入世的文化气象。</li>
+          </ul>
+          <p class="pt-1 text-stone-800 dark:text-stone-100 font-medium">
+            这些外在差异皆是应机施教的方便法。无论身处何种环境、亲近哪一传承，只要<strong>直指本心、契合「诸行无常、诸法无我、涅槃寂静」三法印</strong>，皆是佛陀正法，皆可生起欢喜心与信心，安心修学。
+          </p>
+        </div>
       </section>
 
-      <!-- ==================== 板块四：定制佛学经典与典籍书单（跨三大传承） ==================== -->
+      <!-- ==================== 板块四：三大传承独立定制书单（南传 / 藏传 / 汉传各自推荐） ==================== -->
       <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-2">
           <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
-            <span class="text-zen-600 dark:text-sandal-400">◆</span> 契机经典与入门书单
+            <span class="text-zen-600 dark:text-sandal-400">◆</span> 契机经典与入门书单（按三大传承分列）
           </h2>
-          <span class="text-xs text-stone-500 dark:text-stone-400">顺性主读 · 对治调心 · 跨脉拓展</span>
+          <span class="text-xs text-stone-500 dark:text-stone-400">南传 · 汉传 · 藏传 · 各自定制</span>
         </div>
         <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mb-4 leading-relaxed">
-          不必贪多求全，挑一本读得进去、能照见自己念头的典籍细水长流地读，远胜浮光掠影读遍藏经。
+          考虑到所处地域与获取善知识的因缘各不相同，以下为您在<strong>南传、汉传、藏传</strong>中分别甄选最契合您心性与对治需求的入门典籍。不必贪多求全，择您当下最方便亲近、读得进去的一本细水长流地读即可。
         </p>
 
-        <div id="scripturesWrap" class="grid grid-cols-1 gap-3.5"></div>
+        <div id="scripturesByTraditionWrap" class="space-y-4"></div>
       </section>
 
-      <!-- ==================== 板块五：每日「生活修心」极简日课 ==================== -->
+      <!-- ==================== 板块五：每日「生活修心」极简实操 ==================== -->
       <section class="soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-4 sm:p-6">
         <div class="flex items-center justify-between flex-wrap gap-2 mb-3">
           <h2 class="font-serif text-lg sm:text-xl font-bold text-stone-900 dark:text-stone-50 flex items-center gap-2">
@@ -402,7 +425,7 @@
         <div id="dailyPracticeWrap" class="grid grid-cols-1 sm:grid-cols-2 gap-3"></div>
       </section>
 
-      <!-- ==================== 板块六：修学寄语与补充说明（含动态福德先行分支） ==================== -->
+      <!-- ==================== 板块六：修学寄语与补充说明 ==================== -->
       <section class="soft-card rounded-3xl bg-gradient-to-br from-sandal-50/90 via-card to-zen-50/80 dark:from-card-dark dark:via-card-dark dark:to-zen-900/30 border border-sandal-200 dark:border-warmborder-dark p-4 sm:p-6 space-y-4">
         <div class="flex items-center gap-2">
           <span class="text-sandal-500 text-lg leading-none">✦</span>
@@ -414,7 +437,7 @@
           <p>真正的佛法不在求神拜佛的表象，也不必刻意脱离现实生活，而在于日常起心动念处的觉察、克制与转念。八字所照见的，是你此生<strong>已有的因缘</strong>；而你当下的每一次善念、每一次自省与利他之举，都在实实在在地长养新的福德与智慧。愿你以平常欢喜心，将古圣先贤的智慧化为日常的清净与从容。</p>
         </div>
 
-        <!-- 动态特别提醒：根器暂浅/尘缘偏重时重点呈现；其余情形也以温和形式提示培福 -->
+        <!-- 动态特别提醒 -->
         <div id="closingSpecialNote" class="p-4 rounded-2xl border text-xs sm:text-sm leading-7"></div>
       </section>
 
@@ -457,9 +480,6 @@ const WX_IDX = { '木': 0, '火': 1, '土': 2, '金': 3, '水': 4 };
 
 const WX_COLOR_CLASS = {
   '木': 'text-wx-wood', '火': 'text-wx-fire', '土': 'text-wx-earth', '金': 'text-wx-metal', '水': 'text-wx-water'
-};
-const WX_BAR_COLOR = {
-  '木': '#2E7D5B', '火': '#C45339', '土': '#B58938', '金': '#77679B', '水': '#2F6FA8'
 };
 
 const HIDDEN_STEMS = {
@@ -555,7 +575,7 @@ CHINA_CITY_RAW.forEach((row, pIdx) => {
   });
 });
 
-const FEATURED_CITY_NAMES = ['北京', '上海', '广州', '深圳', '杭州', '成都', '重庆', '武汉', '南京', '西安', '拉萨', '乌鲁木齐', '喀什', '西宁', '昆明', '五台山'.replace('五台山','太原')];
+const FEATURED_CITY_NAMES = ['北京', '上海', '广州', '深圳', '杭州', '成都', '重庆', '武汉', '南京', '西安', '拉萨', '乌鲁木齐', '喀什', '西宁', '昆明', '太原'];
 const FEATURED_CITIES = [...new Set(FEATURED_CITY_NAMES)].map(n => ALL_CITIES.find(c => c.name === n)).filter(Boolean);
 
 const CHINA_DST_RANGES = [
@@ -574,214 +594,329 @@ const APP_STATE = {
 };
 
 /* ============================================================================
- * 二、三大传承宗派与经典知识库（南传上座部 · 汉传大乘 · 藏传金刚乘）
+ * 二、关联因缘信号释义库、五维根器释义库、三大传承宗派与经典典籍库
  * ============================================================================ */
+
+const STAR_DHARMA_EXPLAIN = {
+  '太极贵人': {
+    short: '主悟性与深层探究心',
+    desc: '对因果规律、生命哲学与表象背后的本质抱有天然好奇，思维易从世俗琐事中抽离出来，亲近佛学义理时往往一点即通。'
+  },
+  '华盖': {
+    short: '主清净觉察与独处慧根',
+    desc: '内心自带一方安静的精神角落，不喜无谓喧闹，对审美、哲思与禅定内省抱有天然共鸣，是传统命理中最常提及的静修善缘信号。'
+  },
+  '天乙贵人': {
+    short: '主善知识与良师护持缘',
+    desc: '在人生转折或修学困惑处，容易遇到正知正见的师友、良书或同修点拨，能减少盲目摸索与走弯路。'
+  },
+  '文昌': {
+    short: '主闻思梳理与经论领悟力',
+    desc: '阅读吸收与逻辑条理化能力突出，面对系统性的经论、戒律或心识解析时不易发怵，擅长通过“先明理、后实修”建立稳固正见。'
+  },
+  '天德贵人': {
+    short: '主仁厚福德与慈悲底色',
+    desc: '心性自带端正温厚与良善底气，平日存心宽厚、不喜损人利己，具备扎实的人天福德资粮，修学时内心更易生起踏实安宁。'
+  },
+  '月德贵人': {
+    short: '主柔和包容与广结善缘',
+    desc: '性情温和有同理心，擅长用柔软方式化解人际摩擦，日常广结善缘、言行温雅本身就是极为难得的修心根基。'
+  },
+  '羊刃': {
+    short: '主刚毅魄力与突破行动力',
+    desc: '生命能量充沛、果决敢担当；在修学上体现为一旦发心便具极强执行力，适合通过动静结合的观修或安忍训练，将刚猛之气转化为清澈定力。'
+  },
+  '驿马': {
+    short: '主历练变通与游方行愿',
+    desc: '气场灵动、不喜死板沉闷，往往在行走、跨地域交流与鲜活的现实事务中更能打开心量，契合“行住坐卧皆禅堂”的入世修心。'
+  },
+  '空亡': {
+    short: '主看淡得失与抽离觉察',
+    desc: '对世俗名利与一时得失常在某个瞬间生起“不过如此”的清醒抽离感，反而比常人更容易体会佛法所言「无常」与「放下执著」的真味。'
+  },
+  '独处星': {
+    short: '主独立内省与静观空间',
+    desc: '习惯在安静独处中消化情绪、反观自我，这份不随波逐流的独立感，恰恰是培养正念觉察与专注定力的肥沃土壤。'
+  },
+  '乾宫天门(戌亥)': {
+    short: '主乾宫灵明与向道慧门',
+    desc: '传统象法中戌亥对应乾宫天门，四柱双见者常对精神成长、生命终极意义与东方智慧抱有深沉向往，内在慧根较易被唤醒。'
+  }
+};
+
+const RADAR_DIM_EXPLAIN = {
+  intuition: {
+    name: '般若直觉',
+    short: '穿透表象、直指本质的灵动悟性',
+    desc: '指不拘泥于死板文字、能直接看穿事物核心与烦恼源头的敏锐直觉。该维度高的人，往往三言两语便能领会“放下执念、活在当下”的禅意，在直指人心的法门中最易产生共鸣。'
+  },
+  analysis: {
+    name: '逻辑思辨',
+    short: '条分缕析、明理生信的理性深度',
+    desc: '指追问底层因果、喜欢把心识运作和修学步骤梳理清楚的思辨能力。该维度高的人不易盲从，一旦通过系统闻思看懂底层逻辑，生起的信心就会极其稳固扎实。'
+  },
+  stillness: {
+    name: '静定定力',
+    short: '收摄心神、安住当下的沉静底盘',
+    desc: '指耐得住安静独处、不被外界喧嚣和杂念轻易牵走的稳定心力。该维度高的人，容易在静坐、观呼吸、抄经或专注持念中体会到身心松弛与轻安。'
+  },
+  compassion: {
+    name: '慈悲行愿',
+    short: '感同身受、利他担当的宽广心量',
+    desc: '指对他人的苦乐有敏锐同理心，且乐于托举、服务他人并广结善缘的温暖行动力。该维度高的人，越是在家庭责任、助人利他与现实担当中，越容易开阔心量、增长福德与法喜。'
+  },
+  transformation: {
+    name: '转化魄力',
+    short: '直面逆缘、化烦恼为动力的果决能量',
+    desc: '指面对强烈情绪、压力或逆境波动时，不逃避、不消极压抑，而是敢于借由观修、持诵、安忍或果断转念把强烈能量转为修心资粮的魄力。该维度高的人，往往在人生历练中成长最快。'
+  }
+};
+
+const TRADITION_META = {
+  theravada: {
+    key: 'theravada',
+    name: '南传上座部佛教',
+    badge: '南传法脉',
+    badgeCls: 'bg-zen-100 text-zen-800 dark:bg-zen-900/60 dark:text-zen-200',
+    borderCls: 'border-zen-300/80 dark:border-zen-800/80',
+    accentBg: 'bg-zen-50/75 dark:bg-zen-900/30',
+    intro: '保留古印度早期佛法质朴风貌，以巴利语三藏为依据，核心围绕「戒、定、慧」三学与四念处实证内观，极少繁复仪轨，强调在呼吸与当下身心中如实观察无常与苦乐。'
+  },
+  mahayana: {
+    key: 'mahayana',
+    name: '汉传大乘佛教',
+    badge: '汉传法脉',
+    badgeCls: 'bg-sandal-100 text-sandal-700 dark:bg-sandal-700/35 dark:text-sandal-200',
+    borderCls: 'border-sandal-300/80 dark:border-sandal-700/70',
+    accentBg: 'bg-sandal-50/80 dark:bg-sandal-700/20',
+    intro: '传入中土后深深融汇老庄自然清净与儒家仁义中庸，形成禅、净、台、贤、唯识等八大宗派，强调「佛法在世间，不离世间觉」，擅长将般若空性智慧与慈悲利他融入日常生活。'
+  },
+  vajrayana: {
+    key: 'vajrayana',
+    name: '藏传佛教（金刚乘）',
+    badge: '藏传法脉',
+    badgeCls: 'bg-plum-100 text-plum-800 dark:bg-plum-900/60 dark:text-plum-200',
+    borderCls: 'border-plum-200 dark:border-plum-800/80',
+    accentBg: 'bg-plum-50/75 dark:bg-plum-900/25',
+    intro: '完整承袭印度晚期那烂陀寺严谨闻思与金刚乘实修，并在雪域文化中发展出宁玛、噶举、萨迦、格鲁四大教派，以显密圆融、道次第清晰及善巧转化高能情绪的观修体系著称。'
+  }
+};
 
 const SCHOOLS_DB = [
   {
     id: 'theravada_vipassana',
-    tradition: '南传上座部',
     traditionKey: 'theravada',
-    name: '南传上座部 · 正念内观（四念处 / 观呼吸）',
-    tagline: '戒定慧次第分明 · 极简实证觉察当下',
-    styleSummary: '不绕玄虚、不靠繁复仪轨，直接从呼吸与身心感受的客观观察入手，像做心智科学实验一样训练专注力与情绪抽离感。',
+    name: '正念内观法门（四念处 / 安般念）',
+    tagline: '戒定慧次第清晰 · 极简实证觉察当下',
+    intro: '南传上座部最核心的实修主干，源自《大念处经》与《入出息念经》。不依赖神秘体验或繁琐仪式，直接从呼吸进出与身体感受入手，像观察自然现象一样如实觉知念头起灭，由此培养稳定的专注力（止）与洞见无常的智慧（观）。',
     primaryClassic: 'satipatthana',
-    dailyFocus: '每日 10 分钟安静观呼吸（入息知入、出息知出），情绪起落时只做默念标记而不跟随评判。'
+    dailyFocus: '每日 10 分钟安静观呼吸（入息知入、出息知出），情绪起落时只做温和默念标记而不跟随评判。'
   },
   {
     id: 'theravada_forest',
-    tradition: '南传上座部',
     traditionKey: 'theravada',
-    name: '南传上座部 · 森林禅与慈心观',
-    tagline: '质朴自然 · 回归生活本真与温和安顿',
-    styleSummary: '承袭阿姜查等森林禅师的平实风格，把日常行住坐卧都当作禅堂，配合慈心观柔软紧绷的心弦，化解隐性焦虑与人际摩擦。',
+    name: '森林禅与慈心观法门（生活禅修）',
+    tagline: '质朴自然 · 回归起居本真与柔和心弦',
+    intro: '承袭泰国森林禅师（如阿姜查、阿姜曼）平实亲切的教导风格，主张把走路、吃饭、做事等日常起居都化作觉察练习；配合南传经典的「慈心观」修习，能极其柔和地化开隐性焦虑、自我苛责与人际紧绷感。',
     primaryClassic: 'dhammapada',
     dailyFocus: '散步时练习经行觉察脚步落地，睡前做 3 分钟慈心祝福（先祝自己安稳，再祝亲友与众生无苦）。'
   },
   {
     id: 'mahayana_chan',
-    tradition: '汉传大乘',
     traditionKey: 'mahayana',
-    name: '汉传大乘 · 禅宗（直指人心 / 生活禅）',
-    tagline: '破除刻板框架 · 直觉灵动 · 活在当下',
-    styleSummary: '不拘泥繁琐形式，强调「佛法在世间，不离世间觉」。擅长用犀利透彻的直觉看穿执念，把工作、喝茶、行走皆化作修心道场。',
+    name: '禅宗（直指人心 / 生活禅）',
+    tagline: '破除刻板框架 · 直觉灵动 · 日用即道',
+    intro: '汉传佛教最具中国文化神韵的宗派，融汇般若中观与老庄洒脱气象，强调「不立文字，直指人心」。不要求人逃离烟火红尘，而是引导在喝茶、工作、待人接物的一念回光返照中照破执念、见自本心。',
     primaryClassic: 'platform_sutra',
-    dailyFocus: '在每天最忙碌的一件日常小事中（如泡茶、洗碗、通勤）练习全神贯注、不生二念，觉察“是谁在起烦恼”。'
+    dailyFocus: '每天选一件高频日常小事（如泡茶、洗碗、通勤）练习全神贯注、不生二念，觉察“是谁在起烦恼”。'
   },
   {
     id: 'mahayana_pureland',
-    tradition: '汉传大乘',
     traditionKey: 'mahayana',
-    name: '汉传大乘 · 净土宗（执持名号 / 极简归心）',
+    name: '净土宗（执持名号 / 极简归心）',
     tagline: '大道至简 · 以一念代万念 · 稳心托底',
-    styleSummary: '不求高深思辨，重在真切信愿与专注持念。对于脑力消耗大、思虑停不下来或生活节奏偏累的人而言，是最省力、最稳妥的心灵锚点。',
+    intro: '汉传流传最广、三根普被的平实法门，以信、愿、行为纲，核心在于用一句清净专注的持念收摄漫天杂念。不靠繁难的哲理思辨，对脑力消耗大、思虑停不下来或追求安稳踏实感的人而言，是最省力且长久的心灵锚点。',
     primaryClassic: 'amitabha',
     dailyFocus: '每日早晚静坐或散步时，以平稳均匀的节奏专注默念圣号 5–10 分钟，念头跑远时轻轻拉回即可，不与杂念对抗。'
   },
   {
     id: 'mahayana_weishi',
-    tradition: '汉传大乘',
     traditionKey: 'mahayana',
-    name: '汉传大乘 · 唯识宗（法相心理解析）',
+    name: '唯识宗（法相心理解析）',
     tagline: '精密佛学心理学 · 剖析心识运作逻辑',
-    styleSummary: '条分缕析眼耳鼻舌身意及潜意识（阿赖耶识）的运作机制，用极其严密的逻辑回答“烦恼究竟从何而来”，最契合爱追问底层原理的理性探索者。',
+    intro: '玄奘大师西行取经所传核心法脉，以极其严密的分析框架剖析眼耳鼻舌身意、自我执著（末那识）与潜意识种子（阿赖耶识）的互动机制，堪称东方最精密的心智说明书，最契合重逻辑、爱追问底层原因的求知者。',
     primaryClassic: 'weishi',
-    dailyFocus: '晚间花 5 分钟做“念头拆解笔记”：把当天最触动自己的一件事拆成“客观事实 vs 意识自动加戏”，训练转识成智。'
+    dailyFocus: '晚间花 5 分钟做“念头拆解笔记”：把当天触动自己的一件事拆成“客观事实 vs 意识自动加戏”，训练转识成智。'
   },
   {
     id: 'mahayana_tiantai_huayan',
-    tradition: '汉传大乘',
     traditionKey: 'mahayana',
-    name: '汉传大乘 · 天台 / 华严宗（止观双运 / 圆融大局）',
+    name: '天台 / 华严宗（止观双运 / 圆融大局）',
     tagline: '气象宏阔 · 教观并美 · 兼顾理路与实修',
-    styleSummary: '既有天台宗清晰可循的「止观」修心次第，又有华严宗「一即一切、圆融无碍」的宏大格局，适合视野开阔、希望将智慧融入事业与大局者。',
+    intro: '天台宗由智者大师创立，以系统完整的「止观」修心次第著称；华严宗则展现「一即一切、事事无碍」的宏阔法界观。二者皆重理论与实修并进，既给得出清晰的静心方法，又能极大拓宽人生格局与包容心量。',
     primaryClassic: 'samantabhadra',
     dailyFocus: '坚持“先止后观”：先静坐 5 分钟让心沉静（止），再以宽广视角反观当下困扰在十年人生中的分量（观）。'
   },
   {
     id: 'vajrayana_gelug',
-    tradition: '藏传佛教',
     traditionKey: 'vajrayana',
-    name: '藏传佛教 · 格鲁派（菩提道次第 / 显密兼修）',
+    name: '格鲁派（菩提道次第 / 显密兼修）',
     tagline: '次第严谨 · 闻思修地图清晰 · 稳扎稳打',
-    styleSummary: '以宗喀巴大师《菩提道次第》为骨架，先修出离心与菩提心等扎实显教基础，重逻辑因明与系统闻思，路线清晰如登山阶梯，绝不走偏。',
+    intro: '由宗喀巴大师创立，以严守戒律、逻辑因明辩经和系统闻思闻名。其代表体系《菩提道次第》将全部佛法梳理成由浅入深的清晰阶梯，先夯实出离心、菩提心与空性正见，再循序深入实修，路标明确、稳妥不偏。',
     primaryClassic: 'lamrim',
     dailyFocus: '采用“短时思维禅”：每天选读《道次第》或《入行论》一小段，合上书安静思维 5 分钟，将其对照到今日的一件具体人事上。'
   },
   {
     id: 'vajrayana_nyingma_kagyu',
-    tradition: '藏传佛教',
     traditionKey: 'vajrayana',
-    name: '藏传佛教 · 宁玛 / 噶举派（观修转化 / 心性直指）',
+    name: '宁玛 / 噶举派（观修转化 / 心性直指）',
     tagline: '善巧转化高能情绪 · 观想持诵与明觉并行',
-    styleSummary: '面对炽烈或激荡的生命能量，不靠压抑对抗，而是借庄严观想、声音振动（持咒念诵）与安住当下明觉（大手印/大圆满前行），直接将烦恼转为清澈觉性。',
-    primaryClassic: 'shantideva',
-    dailyFocus: '配合深长腹式呼吸与温和持诵（如六字真言或莲师心咒），感受声音与气息带走胸口郁结，结束时安住片刻无念清朗。'
+    intro: '宁玛派为藏传最古老传承，重前行筑基与直指心性明觉；噶举派重师徒实修与大手印观照。两派皆深谙能量转化之道，面对炽烈的情绪与生命张力，主张借由呼吸、持诵与观想将躁动转化为清澈觉知，而非生硬压抑。',
+    primaryClassic: 'kunzang',
+    dailyFocus: '配合深长腹式呼吸与温和持诵，感受声音与气息带走胸口郁结，结束时安住片刻无念清朗。'
   },
   {
     id: 'vajrayana_sakya',
-    tradition: '藏传佛教',
     traditionKey: 'vajrayana',
-    name: '藏传佛教 · 萨迦派（道果修心 / 逆境转念）',
+    name: '萨迦派（道果修心 / 逆境转念）',
     tagline: '远离四种执著 · 在世间历练中锤炼定力',
-    styleSummary: '以萨迦班智达「远离四种执著」与藏传「修心七要」为精髓，极其擅长在人际摩擦、压力与逆境中练习换位思考与自他交换，化逆缘为增上缘。',
+    intro: '以「道果」教授及萨迦班智达「远离四种执著」闻名，融会中观与修心口诀（如《修心七要》）。极善引导行者在复杂人际、得失起伏与逆境压力中修习安忍与自他交换，直接把生活波折炼成拓展心量的增上缘。',
     primaryClassic: 'lojong',
     dailyFocus: '遇到不顺心或他人冒犯时，默念“这是来帮我练习安忍与扩大心量的好契机”，用 3 次深呼吸截断情绪惯性。'
   }
 ];
 
 const SCRIPTURES_DB = {
+  // ---- 南传上座部 ----
   dhammapada: {
     title: '《法句经》（Dhammapada）',
-    tradition: '南传上座部',
+    traditionKey: 'theravada',
     tag: '质朴箴言 · 零门槛入门',
     core: '全经皆为佛陀最平实直白的人生短偈（如“诸恶莫作，众善奉行，自净其意”），不讲晦涩名相，像随时可翻阅的每日清醒指南。',
     howToRead: '每天清晨翻读 3–5 句，选最触动自己的一句作为当天的处事提醒，不必死记硬背。'
   },
   satipatthana: {
     title: '《大念处经》与《入出息念经》（白话导读）',
-    tradition: '南传上座部',
+    traditionKey: 'theravada',
     tag: '实证禅修 · 正念觉察',
     core: '南传内观与现代正念减压的共同源头，系统教授如何从呼吸、身体感受与念头起灭中建立清晰的觉察力，专治心神散乱与焦虑内耗。',
     howToRead: '建议搭配现代禅师（如一行禅师或德宝法师）的白话注释本，边读边每天实练 10 分钟观呼吸。'
   },
   metta: {
     title: '《慈经》（Metta Sutta）与《阿含经》选读',
-    tradition: '南传上座部',
+    traditionKey: 'theravada',
     tag: '柔软心弦 · 化解紧绷',
     core: '《慈经》篇幅极短却能量温厚，核心在于培养无敌意、无恼害的宽和心态，对人际紧绷、自我苛责或易急躁者极有疗愈力。',
     howToRead: '睡前轻声朗读一遍《慈经》白话译文，带着温暖的善意放松肩颈与眉心入睡。'
   },
+  ajahn_chah: {
+    title: '《静止的流水》（阿姜查森林禅开示录）',
+    traditionKey: 'theravada',
+    tag: '森林禅风 · 贴近生活',
+    core: '泰国森林派大师阿姜查的日常开示集，用极生动的自然与生活比喻讲透放下执著与接纳无常，读来毫无宗教距离感。',
+    howToRead: '当作日常枕边慢读书，每次读一篇短文，在通勤或散步时试着体会书中提到的“如实放下”。'
+  },
+
+  // ---- 汉传大乘 ----
   diamond_sutra: {
     title: '《金刚般若波罗蜜经》（金刚经）',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '般若破执 · 减负通透',
     core: '佛道两家皆极为推崇的智慧总纲，核心在于「应无所住而生其心」——认真做事，但不过度执著于得失与标签，专治内耗、固执与钻牛角尖。',
     howToRead: '初读不必逐字纠结古文，先整体诵读感受其“扫除执念”的畅快节奏，重点体悟“凡所有相，皆是虚妄”的减压智慧。'
   },
   heart_sutra: {
     title: '《般若波罗蜜多心经》（心经）',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '260字总纲 · 随时定心',
     core: '仅 260 字浓缩六百卷般若精髓，直指“照见五蕴皆空，度一切苦厄”，最适合作为高压繁忙日子的随身定心锦囊。',
     howToRead: '心情烦躁或思绪拥堵时，静心手抄一遍或慢诵三遍，将注意力完全收回笔尖与呼吸之间。'
   },
   platform_sutra: {
     title: '《六祖坛经》',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '生活禅意 · 直白通透',
     core: '中国本土最具生命力的禅宗典籍，语言鲜活直接，打破“必须远离尘世才能修行”的误解，强调在日常起心动念处见自本心。',
     howToRead: '当作与一位睿智长者的对谈录来读，重点品读《般若品》与《疑问品》，遇到共鸣处写下自己的生活感悟。'
   },
   vimalakirti: {
     title: '《维摩诘所说经》（白话选读）',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '入世居士 · 红尘修心',
     core: '以在家居士维摩诘为主角，展现如何在商业、社交、家庭等红尘万象中保持「心净则国土净」的圆融与清醒，最贴合现代入世者。',
     howToRead: '优先读《佛国品》《方便品》，体会如何在职场与世俗事务中做到“入世担当，心不染著”。'
   },
   amitabha: {
     title: '《佛说阿弥陀经》',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '简明安心 · 一心不乱',
     core: '篇幅简短、意象清净庄严，核心是教人以一句专注的持念收摄漫天杂念，在纷繁世界里为内心建起一座清净安稳的栖息地。',
     howToRead: '不必追求复杂义理，重在每日固定时间以平和语速念诵一遍，体会由繁入简的静谧感。'
   },
   ksitigarbha: {
-    title: '《地藏菩萨本愿经》（兼读《了凡四训》）',
-    tradition: '汉传大乘',
-    tag: '培福稳基 · 孝亲行善',
-    core: '着重阐明因果规律、孝亲尊师与日常点滴行善的力量，能给人极强的现实踏实感与心理安全感，特别适合运势波动或培福筑基阶段。',
-    howToRead: '建议先读明代《了凡四训》建立“命由我作、积善改命”的积极心态，再按自身节奏分品品读《地藏经》。'
+    title: '《了凡四训》与《地藏菩萨本愿经》',
+    traditionKey: 'mahayana',
+    tag: '培福稳基 · 积善改命',
+    core: '《了凡四训》直指“命由我作，福自己求”，配合《地藏经》阐明的孝亲尊师与点滴行善之力，能赋予人极强的现实踏实感与心理安全感。',
+    howToRead: '建议先精读白话版《了凡四训》建立积极行善观，再按自身节奏分品品读《地藏经》。'
   },
   surangama: {
-    title: '《楞严经》核心选读（七处征心 / 二十五圆通）',
-    tradition: '汉传大乘',
+    title: '《楞严经》核心选读（七处征心 / 耳根圆通）',
+    traditionKey: 'mahayana',
     tag: '开慧定心 · 降伏躁动',
     core: '被誉为“开慧的楞严”，以层层剥笋般的严密对话直指真心所在，专治心神外驰、情绪易躁与定力不足。',
     howToRead: '全经较长，建议先从白话导读的「七处征心」与「观世音菩萨耳根圆通章」切入，练习聆听静谧以收摄心神。'
   },
   weishi: {
     title: '《八识规矩颂》与《百法明门论》（现代导读）',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '精密思辨 · 心智说明书',
     core: '把人类的情绪、潜意识习惯、认知偏见清晰分类为“八识”与“百法”，像一份极其精密的东方认知心理学蓝图。',
     howToRead: '结合现代学者讲解逐项对照自己的思维惯性，把“唯识学”当成日常观察自我情绪的实用工具。'
   },
   samantabhadra: {
     title: '《华严经 · 普贤行愿品》',
-    tradition: '汉传大乘',
+    traditionKey: 'mahayana',
     tag: '宏阔格局 · 随喜行愿',
     core: '以十大行愿展现极其宽广的心量——礼敬、称赞、随喜功德、恒顺众生，能迅速打破小我局限，把个人格局推向清朗辽阔。',
     howToRead: '日常重点践行“随喜功德”：看到他人优秀或顺遂时发自内心赞叹，心量与人缘会肉眼可见地变宽。'
   },
+
+  // ---- 藏传佛教 ----
   shantideva: {
     title: '《入菩萨行论》（寂天菩萨造）',
-    tradition: '藏传佛教',
+    traditionKey: 'vajrayana',
     tag: '藏传核心 · 安忍与悲智',
     core: '藏传四大教派共同奉为瑰宝的修心诗篇，文辞优美且极富实用心理学洞见，其中《安忍品》专治嗔恨急躁，读来直击现代人情绪痛点。',
     howToRead: '推荐优先精读第六品《安忍品》与第八品《静虑品》，遇到容易生气或焦虑的场景，书里几乎都有立即可用的转念金句。'
   },
   lamrim: {
     title: '《菩提道次第略论》（入门导读）',
-    tradition: '藏传佛教',
+    traditionKey: 'vajrayana',
     tag: '系统阶梯 · 清晰路线图',
     core: '宗喀巴大师将浩瀚佛法整理为由浅入深、环环相扣的修学阶梯，让初学者一眼看清整体架构，不至于东学一点、西学一点而迷失方向。',
-    howToRead: '以“搭框架”的心态温和阅读，先重点体会前半部关于珍惜当下暇满人生、善用时间与因果自律的章节。'
+    howToRead: '以“搭框架”的心态温和阅读，先重点体会前半部关于珍惜当下人生、善用时间与因果自律的章节。'
   },
   lojong: {
     title: '《修心七要》与《远离四种执著》',
-    tradition: '藏传佛教',
+    traditionKey: 'vajrayana',
     tag: '逆境转念 · 实用心法',
     core: '藏传最接地气的日常修心口诀集（如“一切过失归于一”“于一切人修感恩”“逆缘转为道用”），句句精悍，专治顺境傲慢与逆境委屈。',
-    howToRead: '将其中 59 条修心口诀当作每日卡片，每天抽一条贴在案头，遇到摩擦时拿来照见自己的反应。'
+    howToRead: '将其中修心口诀当作每日卡片，每天抽一条贴在案头，遇到摩擦时拿来照见自己的反应。'
   },
   kunzang: {
     title: '《普贤上师言教》（华智仁波切著）',
-    tradition: '藏传佛教',
+    traditionKey: 'vajrayana',
     tag: '生动譬喻 · 实修前行',
     core: '宁玛派最经典的前行指南，通篇穿插鲜活生动的故事与直指人心的提醒，既有藏传观修的深沉底蕴，又极易让普通人产生共鸣。',
     howToRead: '当作日常枕边慢读书，细细品味其中关于无常观与发心纯正的譬喻，能大幅淡化日常的焦虑与攀比心。'
+  },
+  thirtyseven: {
+    title: '《佛子行三十七颂》（无著贤菩萨造）',
+    traditionKey: 'vajrayana',
+    tag: '37首短偈 · 日常行愿',
+    core: '仅三十七首四句短偈，凝练了藏传菩萨道在日常人际、得失、赞毁中的全部处事心法，篇幅极短、温润动人，零门槛入门。',
+    howToRead: '每天读 2–3 颂，对照当天遇到的人和事练习心念柔和与广结善缘，极适合日常培福养根。'
   }
 };
 
@@ -820,6 +955,15 @@ function toggleIntroGuide() {
   const hidden = body.classList.toggle('hidden');
   icon.classList.toggle('rotate-180', !hidden);
   label.textContent = hidden ? '展开' : '收起';
+}
+
+function toggleDimLegend() {
+  const box = document.getElementById('dimLegendBox');
+  const arrow = document.getElementById('dimLegendArrow');
+  const txt = document.getElementById('dimLegendBtnText');
+  const hidden = box.classList.toggle('hidden');
+  arrow.classList.toggle('rotate-180', !hidden);
+  txt.textContent = hidden ? '查看全部五维含义说明' : '收起五维含义说明';
 }
 
 function toggleTheme() {
@@ -1299,18 +1443,15 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
   const wenChangMap = [5, 6, 8, 9, 8, 9, 11, 0, 2, 3];
   const yangRenMap = { 0:3, 2:6, 4:6, 6:9, 8:0 };
   const yimaMap = { '火': 8, '水': 2, '金': 11, '木': 5 };
-  // 天德贵人（按月支查四柱干/支）：寅丁、卯申、辰壬、巳辛、午亥、未甲、申癸、酉寅、戌丙、亥乙、子巳、丑庚
   const tianDeRule = {
     2:{t:'g',v:3}, 3:{t:'z',v:8}, 4:{t:'g',v:8}, 5:{t:'g',v:7}, 6:{t:'z',v:11}, 7:{t:'g',v:0},
     8:{t:'g',v:9}, 9:{t:'z',v:2}, 10:{t:'g',v:2}, 11:{t:'g',v:1}, 0:{t:'z',v:5}, 1:{t:'g',v:6}
   };
-  // 月德贵人（按月支三合查天干）：寅午戌丙、申子辰壬、亥卯未甲、巳酉丑庚
   const yueDeStem = { '火': 2, '水': 8, '木': 0, '金': 6 }[triadKey(monthZhiIdx)];
-  // 孤辰/寡宿（按年支季节查地支）
   const guChenZhi = [11,0,1].includes(yearZhiIdx) ? 2 : ([2,3,4].includes(yearZhiIdx) ? 5 : ([5,6,7].includes(yearZhiIdx) ? 8 : 11));
   const guaSuZhi  = [11,0,1].includes(yearZhiIdx) ? 10 : ([2,3,4].includes(yearZhiIdx) ? 1 : ([5,6,7].includes(yearZhiIdx) ? 4 : 7));
 
-  const dharmaStars = new Set();
+  const dharmaStarsMap = new Map(); // name -> Set of pillar labels
   const pillars = rawPillars.map(p => {
     const zhiChar = BRANCHES[p.zhiIdx];
     const hidden = HIDDEN_STEMS[zhiChar].map(st => {
@@ -1318,7 +1459,11 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
       return { stem: st, wx: STEM_WX[sIdx], tenGod: getTenGod(dayGanIdx, sIdx) };
     });
     const tags = [];
-    const pushTag = (name) => { if (!tags.includes(name)) tags.push(name); dharmaStars.add(name); };
+    const pushTag = (name) => {
+      if (!tags.includes(name)) tags.push(name);
+      if (!dharmaStarsMap.has(name)) dharmaStarsMap.set(name, new Set());
+      dharmaStarsMap.get(name).add(`${p.label}·${zhiChar}`);
+    };
 
     if (taiJiMap[dayGanIdx].includes(p.zhiIdx) || taiJiMap[yearGanIdx].includes(p.zhiIdx)) pushTag('太极贵人');
     if (huagaiMap[triadKey(yearZhiIdx)] === p.zhiIdx || huagaiMap[triadKey(dayZhiIdx)] === p.zhiIdx) pushTag('华盖');
@@ -1345,6 +1490,8 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
       tags
     };
   });
+
+  const dharmaStars = new Set(dharmaStarsMap.keys());
 
   // 高阶五行能量分布（月令 42% 权重 + 三合局 + 严格归一化 100%）
   const wxWeight = { '木': 0, '火': 0, '土': 0, '金': 0, '水': 0 };
@@ -1443,11 +1590,11 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
       else if (isXing(a, b) || isChuanHai(a, b)) clashCount += 1;
     }
   }
-  const hasTianMen = natalBranches.includes(10) && natalBranches.includes(11); // 戌亥双见
+  const hasTianMen = natalBranches.includes(10) && natalBranches.includes(11);
   const hasXuOrHai = natalBranches.includes(10) || natalBranches.includes(11);
   const siKuCount = natalBranches.filter(z => [1, 4, 7, 10].includes(z)).length;
 
-  // 精准推算当下所处大运（用于阶段性动态修学调节）
+  // 完整计算 10 步大运，用于定位当下大运及推算“有机会接触/深入佛法的岁数区间”
   const isYangYear = yearGanIdx % 2 === 0;
   const isForward = (isYangYear && gender === 'male') || (!isYangYear && gender === 'female');
   const targetJie = isForward ? nextJie : prevJie;
@@ -1464,45 +1611,68 @@ function computeBaZiBase(stdParts, tstParts, ziRule, gender) {
   const firstDayunYear = exactStartDate.getUTCFullYear();
   const curYear = new Date().getFullYear();
 
+  const allDayun = [];
   let curDayun = null;
-  for (let i = 1; i <= 12; i++) {
+  for (let i = 1; i <= 10; i++) {
     const step = isForward ? i : -i;
     const gIdx = (monthGanIdx + step + 120) % 10;
     const zIdx = (monthZhiIdx + step + 120) % 12;
     const sYear = firstDayunYear + (i - 1) * 10;
     const eYear = sYear + 9;
+    const sAge = sYear - stdParts.y + 1;
+    const eAge = eYear - stdParts.y + 1;
     let dyClash = 0;
     pillars.forEach(p => {
       if (isStemChong(gIdx, p.ganIdx) && isChong(zIdx, p.zhiIdx)) dyClash += 2;
       else if (isChong(zIdx, p.zhiIdx) || isXing(zIdx, p.zhiIdx) || isChuanHai(zIdx, p.zhiIdx)) dyClash += 1;
     });
+
+    const mainHiddenStem = HIDDEN_STEMS[BRANCHES[zIdx]][0];
+    const zhiMainGod = getTenGod(dayGanIdx, STEMS.indexOf(mainHiddenStem));
+    const dyStars = [];
+    if (huagaiMap[triadKey(yearZhiIdx)] === zIdx || huagaiMap[triadKey(dayZhiIdx)] === zIdx) dyStars.push('华盖');
+    if (taiJiMap[dayGanIdx].includes(zIdx) || taiJiMap[yearGanIdx].includes(zIdx)) dyStars.push('太极贵人');
+    if (tianYiMap[dayGanIdx].includes(zIdx) || tianYiMap[yearGanIdx].includes(zIdx)) dyStars.push('天乙贵人');
+    if (xunKong.includes(zIdx)) dyStars.push('空亡');
+
     const dyObj = {
+      step: i,
+      ganIdx: gIdx, zhiIdx: zIdx,
       pillar: STEMS[gIdx] + BRANCHES[zIdx],
       tenGod: getTenGod(dayGanIdx, gIdx),
+      zhiMainGod,
       startYear: sYear, endYear: eYear,
-      sAge: sYear - stdParts.y + 1, eAge: eYear - stdParts.y + 1,
+      sAge, eAge,
       dyClash,
+      dyStars,
       isPressured: dyClash >= 2,
+      isCurrent: curYear >= sYear && curYear <= eYear,
       ganWx: STEM_WX[gIdx], zhiWx: BRANCH_WX[zIdx]
     };
-    if (curYear >= sYear && curYear <= eYear) { curDayun = dyObj; break; }
-    if (i === 1 && curYear < sYear) { curDayun = { ...dyObj, notStarted: true }; break; }
-    if (i === 12) curDayun = dyObj;
+    allDayun.push(dyObj);
+    if (dyObj.isCurrent) curDayun = dyObj;
+  }
+  if (!curDayun) {
+    curDayun = curYear < allDayun[0].startYear ? { ...allDayun[0], notStarted: true } : allDayun[allDayun.length - 1];
   }
 
   return {
     pillars, dmGanIdx: dayGanIdx, dmWx, dayPillar: STEMS[dayGanIdx] + BRANCHES[dayZhiIdx],
     zodiac: ZODIACS[yearZhiIdx], xunKong: xunKong.map(i => BRANCHES[i]).join(''),
-    wxPct, strengthTier, supportScore, tgFreq, dharmaStars,
+    wxPct, strengthTier, supportScore, tgFreq, dharmaStars, dharmaStarsMap,
     clashCount, hasTianMen, hasXuOrHai, siKuCount, natalTriads,
     isSummer, isWinter, isSpring, isAutumn,
-    jieQiWarning, curDayun,
+    jieQiWarning, curDayun, allDayun,
     relWx: { resWx, outWx, weaWx, offWx }
   };
 }
 
 /* ============================================================================
- * 五、佛学修学契机核心推演引擎（顺性 + 对治 + 三大传承 + 善根层级）
+ * 五、佛学修学契机核心推演引擎
+ *     1. 综合契机总评分（非五维均值）+ 推测遇缘岁数区间
+ *     2. 五维心性根器 + 详细释义
+ *     3. 三大传承（南传/汉传/藏传）上下顺次展示（零百分比，各配主流宗派详解）
+ *     4. 三大传承各自独立书单（每传承 2 本：主读 + 对治）
  * ============================================================================ */
 
 function computeBuddhistGuide(bazi) {
@@ -1510,21 +1680,20 @@ function computeBuddhistGuide(bazi) {
   const hasStar = (s) => bazi.dharmaStars.has(s);
   const clamp = (v, lo, hi) => Math.max(lo, Math.min(hi, Math.round(v)));
 
-  const zhengYin = getTG('正印');
-  const pianYin  = getTG('偏印');
-  const yinTotal = zhengYin + pianYin;
-  const shiShen  = getTG('食神');
+  const zhengYin  = getTG('正印');
+  const pianYin   = getTG('偏印');
+  const yinTotal  = zhengYin + pianYin;
+  const shiShen   = getTG('食神');
   const shangGuan = getTG('伤官');
-  const shiShang = shiShen + shangGuan;
+  const shiShang  = shiShen + shangGuan;
   const zhengGuan = getTG('正官');
-  const qiSha    = getTG('七杀');
-  const guanSha  = zhengGuan + qiSha;
-  const zhengCai = getTG('正财');
-  const pianCai  = getTG('偏财');
-  const caiTotal = zhengCai + pianCai;
-  const biJian   = getTG('比肩');
-  const jieCai   = getTG('劫财');
-  const biJie    = biJian + jieCai;
+  const qiSha     = getTG('七杀');
+  const zhengCai  = getTG('正财');
+  const pianCai   = getTG('偏财');
+  const caiTotal  = zhengCai + pianCai;
+  const biJian    = getTG('比肩');
+  const jieCai    = getTG('劫财');
+  const biJie     = biJian + jieCai;
 
   const isWeak = bazi.strengthTier === '偏弱' || bazi.strengthTier === '中和偏弱';
   const isStrong = bazi.strengthTier === '偏强' || bazi.strengthTier === '中和偏强';
@@ -1534,7 +1703,7 @@ function computeBuddhistGuide(bazi) {
   const isMetalWood = bazi.wxPct['金'] >= 25 && bazi.wxPct['木'] >= 23 && bazi.wxPct['水'] <= 14;
   const isWaterFire = bazi.wxPct['水'] >= 24 && bazi.wxPct['火'] >= 24;
 
-  // 1. 五维心性根器雷达打分 (32 ~ 96)
+  // 1. 五维心性根器雷达打分
   const intuition = clamp(
     42 + pianYin * 9.5 + shiShang * 4.5 + (hasStar('华盖') ? 10 : 0) + (hasStar('太极贵人') ? 9 : 0) + (hasStar('空亡') ? 7 : 0) + (bazi.hasTianMen ? 6 : 0) + (bazi.wxPct['水'] >= 20 && bazi.wxPct['木'] >= 20 ? 5 : 0),
     35, 96
@@ -1564,11 +1733,9 @@ function computeBuddhistGuide(bazi) {
     { key: 'transformation', label: '转化魄力', score: transformation }
   ];
 
-  // 2. 评估当下善根与尘缘厚度（决定是否触发「福德先行，广结善缘」分支）
+  // 2. 综合佛学修学契机总评分（独立于五维平均分：综合四柱全局印星善根、五行清浊、佛缘星象与世俗牵引力）
   let quietRootScore = 0;
-  quietRootScore += yinTotal * 7.5;
-  quietRootScore += pianYin * 3.5;
-  quietRootScore += shiShen * 3.0;
+  quietRootScore += yinTotal * 7.5 + pianYin * 3.5 + shiShen * 3.0;
   if (hasStar('太极贵人')) quietRootScore += 10;
   if (hasStar('华盖')) quietRootScore += 10;
   if (hasStar('天德贵人')) quietRootScore += 8;
@@ -1579,12 +1746,107 @@ function computeBuddhistGuide(bazi) {
   else if (bazi.hasXuOrHai) quietRootScore += 3;
   if (bazi.siKuCount >= 2) quietRootScore += 5;
 
-  // 尘缘极重扣分：财星+比劫占比极高且印星极薄、少静修星象
   const worldlyRatio = caiTotal + biJie;
   if (caiTotal >= 4.2 && yinTotal < 1.2) quietRootScore -= 14;
   if (worldlyRatio >= 7.5 && yinTotal < 1.6) quietRootScore -= 10;
   if (bazi.clashCount >= 3 && yinTotal < 1.5) quietRootScore -= 6;
 
+  // 计算 60~95 之间的独立综合匹配度总分
+  let overallRaw = 56;
+  overallRaw += Math.min(18, yinTotal * 4.2 + pianYin * 2.4 + shiShen * 1.8 + (zhengGuan >= 1.5 && zhengYin >= 1.5 ? 3 : 0));
+  // 五行清润与格局底色
+  if ((bazi.wxPct['水'] >= 18 && bazi.wxPct['木'] >= 18) || (bazi.wxPct['金'] >= 18 && bazi.wxPct['水'] >= 18)) overallRaw += 5;
+  else if (bazi.strengthTier === '中和') overallRaw += 4;
+  else if (!isHotDry && !isColdWet) overallRaw += 2;
+  // 关联神煞与宫位善缘（上限 14）
+  let starAffinityBonus = 0;
+  if (hasStar('太极贵人')) starAffinityBonus += 4;
+  if (hasStar('华盖')) starAffinityBonus += 4;
+  if (hasStar('天德贵人') || hasStar('月德贵人')) starAffinityBonus += 3.5;
+  if (hasStar('空亡') || hasStar('独处星')) starAffinityBonus += 2.5;
+  if (bazi.hasTianMen) starAffinityBonus += 3.5;
+  if (bazi.siKuCount >= 2) starAffinityBonus += 2;
+  overallRaw += Math.min(14, starAffinityBonus);
+  // 历练触发契机（有冲刑者往往在人生转折时生起深沉寻道心）
+  if (bazi.clashCount >= 1 && bazi.clashCount <= 4) overallRaw += 2.5;
+  // 若当下尘缘事务极重且印星偏浅，适当体现现前重心偏入世
+  if (quietRootScore < 20) overallRaw -= 7;
+  else if (worldlyRatio >= 6.8 && yinTotal < 1.8) overallRaw -= 3.5;
+
+  const overallScore = clamp(overallRaw, 60, 95);
+
+  let overallEval = {
+    level: '慧根清朗 · 循序渐入',
+    note: '综合四柱全局来看，你具备良好的内省觉察与理解底盘，既不脱节现实生活，又容易在日常读经与静心中获得真实受用。'
+  };
+  if (overallScore >= 85) {
+    overallEval = {
+      level: '因缘深厚 · 闻思易契',
+      note: '综合全盘因缘观照，你与佛学修心有着相当深厚的天然共鸣，对因果、无常与自心觉察敏感度高，一旦选对相应法门，往往很快就能体会到内心的澄明与欢喜。'
+    };
+  } else if (overallScore < 70 || quietRootScore < 20) {
+    overallEval = {
+      level: '尘缘丰厚 · 培福养根',
+      note: '综合现前盘面来看，你当下的因缘重心更多落在现实历练、家庭担当与世俗事务中，静修闻法的天然驱动力尚在萌芽阶段。此时最殊胜、最自在的起步方式，就是先多行善事、存善念、言语温和、广结善缘——把日常每一份善意当作积累福德的修行，心田丰沃后，清净智慧自然水到渠成。'
+    };
+  } else if (worldlyRatio >= 5.2) {
+    overallEval = {
+      level: '历事练心 · 善缘日增',
+      note: '你的修学契机深深扎根于入世生活之中，在承担责任、广结善缘与待人接物里同步观照起心动念，往往比刻意避世静坐更能长养定力与智慧。'
+    };
+  }
+
+  // 3. 推算“有机会接触 / 深入佛法的岁数区间”（扫描成年至晚年各步大运）
+  const candidateWindows = bazi.allDayun
+    .filter(d => d.eAge >= 18 && d.sAge <= 76)
+    .map(d => {
+      let pts = 0;
+      const reasons = [];
+      const isYinStem = d.tenGod === '正印' || d.tenGod === '偏印';
+      const isYinBranch = d.zhiMainGod === '正印' || d.zhiMainGod === '偏印';
+      if (isYinStem || isYinBranch) {
+        pts += isYinStem && isYinBranch ? 26 : 18;
+        reasons.push('步入印星滋养阶段，心境更易沉静向内，易遇良书、善知识或生起闻思之喜');
+      }
+      if (d.dyStars.includes('华盖') || d.dyStars.includes('太极贵人')) {
+        pts += 15;
+        reasons.push(`岁运引动「${d.dyStars.filter(s => s==='华盖'||s==='太极贵人').join('、')}」，对生命本质与东方智慧的探究感明显增强`);
+      }
+      if (d.dyStars.includes('空亡') || d.dyStars.includes('天乙贵人')) {
+        pts += 10;
+        reasons.push(d.dyStars.includes('天乙贵人') ? '得贵人善缘牵引，容易在关键处结识良师益友' : '对世俗得失多了一分抽离清醒，易于体悟放下');
+      }
+      if (d.zhi === '戌' || d.zhi === '亥') {
+        pts += 11;
+        reasons.push('行至乾宫天门运程，精神世界趋于深邃，利于深化静修与哲学体悟');
+      } else if (['辰', '丑', '未'].includes(d.zhi)) {
+        pts += 7;
+        reasons.push('行至四库沉淀运程，思绪趋向内收厚重，适合细水长流地安顿身心');
+      }
+      if (d.dyClash >= 2) {
+        pts += 13;
+        reasons.push('逢人生阶段节奏调整与历练转折，往往是向内寻求解压、与修心法门结深缘的重要窗口');
+      }
+      if (d.tenGod === '食神' || d.tenGod === '伤官') {
+        pts += 8;
+        reasons.push('感受力与体悟力舒展，容易从生活日常与经典文字中读出禅意');
+      }
+      // 25–65岁为最常见主动接触并深入修学的黄金人生段
+      if (d.sAge >= 24 && d.sAge <= 62) pts += 5;
+
+      const reasonText = reasons.length > 0
+        ? reasons.slice(0, 2).join('；') + '。'
+        : '整体节律相对平缓，适合在日常安稳起居中保持读经、行善与静心习惯。';
+
+      return { ...d, pts, reasonText };
+    });
+
+  const topAgeWindows = candidateWindows
+    .sort((a, b) => b.pts - a.pts)
+    .slice(0, 2)
+    .sort((a, b) => a.sAge - b.sAge);
+
+  // 4. 评估当下善根层级
   let rootTier = {
     code: 'balanced',
     label: '智信兼备 · 渐修圆融',
@@ -1599,7 +1861,7 @@ function computeBuddhistGuide(bazi) {
       label: '尘缘正浓 · 福德先行',
       badgeCls: 'bg-amber-100 text-amber-800 dark:bg-amber-900/60 dark:text-amber-200 border border-amber-200 dark:border-amber-700',
       isMeritFirst: true,
-      summary: '从当下盘面来看，你现前的生命重心偏向现实打拼、人情往来与外务开拓，对枯坐静修或研读艰深经论的天然亲近感暂时较浅。这完全不是“无缘”，而是你眼下正处在最适合「多行善事、广结善缘、以培福养善根」的宝贵阶段。'
+      summary: '从当下盘面来看，你现前的生命重心偏向现实打拼、人情往来与外务开拓，对枯坐静修或研读艰深经论的天然亲近感暂时较浅。这恰恰说明你眼下正处在最适合「多行善事、广结善缘、以培福养善根」的宝贵阶段。'
     };
   } else if (quietRootScore >= 46 && (intuition >= 72 || stillness >= 70)) {
     rootTier = {
@@ -1619,7 +1881,7 @@ function computeBuddhistGuide(bazi) {
     };
   }
 
-  // 3. 精准识别当下最需对治的习气痛点（病药相应）
+  // 5. 识别当下最需对治的习气痛点
   let affliction = {
     title: '思虑绵密 · 精力外耗',
     desc: '平时容易替人着想或反复推演尚未发生的事，心里像同时开了太多窗口，修心重在“做减法、收摄心念回当下”。',
@@ -1657,26 +1919,21 @@ function computeBuddhistGuide(bazi) {
     };
   }
 
-  // 4. 计算 9 个跨传承宗派的「顺性 + 对治 + 因缘加成」综合得分
+  // 6. 内部计算 9 个宗派的相应度（仅供内部排序，绝不在前端展示具体百分比）
   const scoreMap = {};
   const reasonMap = {};
-
   const scoreSchool = (id, affinityPts, remedyPts, starPts, reasonStr) => {
-    const total = Math.round(affinityPts * 0.45 + remedyPts * 0.35 + starPts * 0.20);
-    scoreMap[id] = clamp(total, 48, 96);
+    scoreMap[id] = Math.round(affinityPts * 0.45 + remedyPts * 0.35 + starPts * 0.20);
     reasonMap[id] = reasonStr;
   };
 
-  // (1) 南传内观正念
   scoreSchool(
     'theravada_vipassana',
     52 + zhengGuan * 7.5 + (bazi.wxPct['金'] >= 20 ? 12 : 0) + (analysis >= 70 ? 10 : 0) + (isWeak ? 8 : 0),
     50 + (affliction.remedyKey === 'cool_patience' || affliction.remedyKey === 'simplify' ? 22 : 10) + (bazi.clashCount >= 2 ? 12 : 0),
     55 + (hasStar('文昌') ? 10 : 0) + (hasStar('独处星') ? 12 : 0) + (bazi.curDayun && bazi.curDayun.isPressured ? 10 : 0),
-    `南传内观不绕玄虚、次第清晰，既顺应您重实证与条理的认知习惯，又能借「观呼吸与四念处」直接安顿当下纷杂思绪。`
+    `南传内观不绕玄虚、步骤明晰，既契合您重实证与条理的习惯，又能借「观呼吸与四念处」直接安顿当下纷杂思绪。`
   );
-
-  // (2) 南传森林禅与慈心观
   scoreSchool(
     'theravada_forest',
     52 + shiShen * 8.5 + zhengYin * 6 + (bazi.wxPct['木'] >= 20 ? 10 : 0) + (bazi.wxPct['土'] >= 20 ? 8 : 0),
@@ -1684,8 +1941,6 @@ function computeBuddhistGuide(bazi) {
     55 + (hasStar('天德贵人') || hasStar('月德贵人') ? 14 : 0) + (hasStar('驿马') ? 6 : 0),
     `森林禅质朴平实、贴近日常起居，配合温和的「慈心观」练习，最能润物无声地化开紧绷情绪，让您在不离生活的状态里体会清凉自在。`
   );
-
-  // (3) 汉传禅宗
   scoreSchool(
     'mahayana_chan',
     50 + pianYin * 10 + shangGuan * 7.5 + shiShen * 4 + (intuition >= 72 ? 12 : 0),
@@ -1693,8 +1948,6 @@ function computeBuddhistGuide(bazi) {
     52 + (hasStar('华盖') ? 16 : 0) + (hasStar('太极贵人') ? 14 : 0) + (hasStar('空亡') ? 12 : 0) + (bazi.hasTianMen ? 10 : 0),
     `您盘中直觉悟性与独立破框的特质较明显，禅宗「不立文字、直指人心」的利落风格最易与您同频，也最擅长帮您斩断多余执念。`
   );
-
-  // (4) 汉传净土宗
   scoreSchool(
     'mahayana_pureland',
     52 + zhengYin * 8.5 + (bazi.wxPct['土'] >= 22 ? 12 : 0) + (isWeak ? 14 : 0),
@@ -1702,8 +1955,6 @@ function computeBuddhistGuide(bazi) {
     54 + (hasStar('天乙贵人') ? 12 : 0) + (hasStar('天德贵人') ? 14 : 0) + (hasStar('月德贵人') ? 14 : 0) + (bazi.curDayun && bazi.curDayun.isPressured ? 12 : 0),
     `净土法门大道至简、以一念代万念，最适合在精力消耗偏快或思虑繁杂的阶段为您稳住心神，无需啃艰深名相即可在笃定持念中获得踏实安宁。`
   );
-
-  // (5) 汉传唯识宗
   scoreSchool(
     'mahayana_weishi',
     48 + (shangGuan >= 1.5 && yinTotal >= 1.5 ? 18 : 0) + pianYin * 6 + zhengGuan * 5 + (bazi.wxPct['金'] + bazi.wxPct['水'] >= 42 ? 14 : 0),
@@ -1711,8 +1962,6 @@ function computeBuddhistGuide(bazi) {
     50 + (hasStar('文昌') ? 18 : 0) + (hasStar('太极贵人') ? 10 : 0),
     `您天生重逻辑与底层因果，唯识宗如同精密的东方心智说明书，把念头与情绪运作拆解得清清楚楚，最能满足您“先明理、再生信”的思维特质。`
   );
-
-  // (6) 汉传天台 / 华严宗
   scoreSchool(
     'mahayana_tiantai_huayan',
     52 + (bazi.strengthTier === '中和' ? 16 : 0) + (zhengGuan >= 1.6 && zhengYin >= 1.6 ? 16 : 0) + (bazi.natalTriads.length > 0 ? 14 : 0) + ([2,4,8].includes(bazi.dmGanIdx) ? 10 : 0),
@@ -1720,8 +1969,6 @@ function computeBuddhistGuide(bazi) {
     52 + (hasStar('天乙贵人') ? 10 : 0) + (hasStar('文昌') ? 8 : 0) + (bazi.siKuCount >= 2 ? 10 : 0),
     `您的原局气象兼具大局观与圆融度，天台「止观双运」与华严「事事无碍」的宏阔体系，既能提供清晰静心步骤，又很契合您放大人生格局的志向。`
   );
-
-  // (7) 藏传格鲁派（道次第）
   scoreSchool(
     'vajrayana_gelug',
     50 + zhengGuan * 7 + zhengYin * 7 + (bazi.wxPct['土'] >= 20 ? 8 : 0) + (bazi.wxPct['金'] >= 20 ? 8 : 0) + (analysis >= 72 ? 10 : 0),
@@ -1729,8 +1976,6 @@ function computeBuddhistGuide(bazi) {
     52 + (hasStar('文昌') ? 14 : 0) + (hasStar('天乙贵人') ? 10 : 0) + (hasStar('天德贵人') ? 10 : 0),
     `藏传格鲁派以《菩提道次第》闻名，先夯实显教闻思与自律根基再循序深入，逻辑严密、阶梯分明，能让您每走一步都踏实安心。`
   );
-
-  // (8) 藏传宁玛 / 噶举派（观修转化）
   scoreSchool(
     'vajrayana_nyingma_kagyu',
     48 + qiSha * 9 + shangGuan * 6 + pianYin * 5 + (isWaterFire ? 14 : 0) + (transformation >= 70 ? 12 : 0),
@@ -1738,8 +1983,6 @@ function computeBuddhistGuide(bazi) {
     50 + (hasStar('羊刃') ? 16 : 0) + (hasStar('驿马') ? 10 : 0) + (hasStar('太极贵人') ? 10 : 0) + (bazi.hasTianMen ? 10 : 0),
     `您的生命能量张力足、情感与行动力鲜明，单纯压抑静坐反而容易憋闷；宁玛与噶举派善用观想、气息、持诵与心性直指，最擅长将炽烈能量直接转化为明觉与定力。`
   );
-
-  // (9) 藏传萨迦派（道果修心 / 逆境转念）
   scoreSchool(
     'vajrayana_sakya',
     50 + (qiSha >= 1.6 && (yinTotal >= 1.6 || shiShen >= 1.6) ? 18 : 0) + biJie * 4 + caiTotal * 4 + (bazi.clashCount >= 2 ? 12 : 0),
@@ -1748,50 +1991,50 @@ function computeBuddhistGuide(bazi) {
     `萨迦派以「远离四种执著」与藏传修心口诀见长，格外契合在现实起伏与人事磨炼中修心的人，能帮您把压力与不顺直接转成拓展心量的资粮。`
   );
 
-  const rankedSchools = SCHOOLS_DB
-    .map(s => ({ ...s, score: scoreMap[s.id], reason: reasonMap[s.id] }))
-    .sort((a, b) => b.score - a.score);
-
-  const primarySchool = rankedSchools[0];
-  // 辅助法脉优先选择与主法脉不同传承中得分最高者，体现三大传承圆融互鉴
-  const crossTraditionAlt = rankedSchools.find(s => s.traditionKey !== primarySchool.traditionKey);
-  const secondarySchool = (crossTraditionAlt && primarySchool.score - crossTraditionAlt.score <= 12)
-    ? crossTraditionAlt
-    : rankedSchools[1];
-
-  // 5. 汇总三大传承总体契合度（取各传承最高分与次高分加权）
-  const calcTraditionScore = (key) => {
-    const arr = rankedSchools.filter(s => s.traditionKey === key).map(s => s.score).sort((a, b) => b - a);
-    return Math.round(arr[0] * 0.72 + (arr[1] || arr[0]) * 0.28);
+  // 为三大传承各自选出最契合的主法门 + 可兼修辅助方向，并按内部相应分决定上下排列顺序（无百分比展示）
+  const buildTraditionEntry = (tKey) => {
+    const candidates = SCHOOLS_DB
+      .filter(s => s.traditionKey === tKey)
+      .map(s => ({ ...s, _score: scoreMap[s.id], reason: reasonMap[s.id] }))
+      .sort((a, b) => b._score - a._score);
+    const sortWeight = candidates[0]._score * 0.72 + (candidates[1] ? candidates[1]._score : candidates[0]._score) * 0.28;
+    return {
+      ...TRADITION_META[tKey],
+      _sortWeight: sortWeight,
+      primarySchool: candidates[0],
+      altSchool: candidates[1] || null
+    };
   };
-  const traditions = [
-    { key: 'theravada', name: '南传上座部', sub: '重实证内观 · 戒定慧明晰', score: calcTraditionScore('theravada'), color: '#496654' },
-    { key: 'mahayana',  name: '汉传大乘',   sub: '重般若心性 · 圆融生活入世', score: calcTraditionScore('mahayana'),  color: '#AE8649' },
-    { key: 'vajrayana', name: '藏传金刚乘', sub: '重道次第与观修能量转化', score: calcTraditionScore('vajrayana'), color: '#6E5A94' }
-  ].sort((a, b) => b.score - a.score);
 
-  // 6. 切入乘次 / 当下修学重心（绝不分高低贵贱，唯论应机顺序）
+  const orderedTraditions = ['theravada', 'mahayana', 'vajrayana']
+    .map(buildTraditionEntry)
+    .sort((a, b) => b._sortWeight - a._sortWeight);
+
+  const topTradition = orderedTraditions[0];
+  const primarySchool = topTradition.primarySchool;
+
+  // 7. 当下切入乘次 / 修学重心
   let vehicle = null;
   if (rootTier.isMeritFirst) {
     vehicle = {
       name: '人天善法 · 福德筑基切入',
       badge: '培福养根阶段',
-      why: '当下尘缘事务较盛、静修定力尚未成熟，最踏实有效的路径正是「先修人天善法」——在日常家庭与社会关系中广修善业、积累福德。',
+      why: '当下尘缘事务较盛、静修定力尚在涵养阶段，最踏实有效的起步正是「先修人天善法」——在日常家庭与社会关系中广修善业、积累福德。',
       guide: '不必急于追求高深玄妙的境界，把孝敬父母、诚实守信、言语温和、随手帮人、广结善缘做到实处，福德厚了，定力与智慧自然随之生发。'
     };
-  } else if (primarySchool.traditionKey === 'vajrayana' && transformation >= 72) {
+  } else if (topTradition.key === 'vajrayana' && transformation >= 72) {
     vehicle = {
       name: '金刚乘 / 善巧转化切入（显密兼修）',
       badge: '以动制静 · 能量转化',
       why: '您原局能量烈度与变动感偏强，若一味要求自己强行“什么都不想”，反而容易产生抗拒。',
       guide: '最适合在稳固基础慈悲心与正见的前提下，借助有声持诵、呼吸观想、礼拜等“身口意协同”的善巧法门，将充沛精力与情绪起伏转化为清澈定力。'
     };
-  } else if (isWeak || primarySchool.traditionKey === 'theravada' || (bazi.curDayun && bazi.curDayun.isPressured)) {
+  } else if (isWeak || topTradition.key === 'theravada' || (bazi.curDayun && bazi.curDayun.isPressured)) {
     vehicle = {
       name: '声闻 / 独觉切入（先自安顿 · 稳固定力）',
       badge: '自护稳基 · 由静生慧',
       why: '当前能量底盘更需要先收回外耗、把自己稳住。正如乘舟渡人前须先修好自己的船，先通过内观与自律安顿好内心最为关键。',
-      guide: '建议以南传四念处观息、日常守时规律作息与减少无谓社交消耗为起点，先尝到内心清凉安稳的滋味，再自然生发利他大愿。'
+      guide: '建议以四念处观息、日常守时规律作息与减少无谓社交消耗为起点，先尝到内心清凉安稳的滋味，再自然生发利他大愿。'
     };
   } else {
     vehicle = {
@@ -1802,70 +2045,98 @@ function computeBuddhistGuide(bazi) {
     };
   }
 
-  // 7. 定制三本跨传承书单（1 主读顺性 + 1 对治调心 + 1 跨脉拓展）
-  const pickScripture = (id, roleLabel, fitReason) => ({ ...SCRIPTURES_DB[id], roleLabel, fitReason });
+  // 8. 区域 3：依据南传、藏传、汉传各自单独定制推荐书单（每传承 2 本：主读 + 对治）
+  const pickBook = (id, role, fitReason) => ({ ...SCRIPTURES_DB[id], role, fitReason });
 
-  let mainBookId = primarySchool.primaryClassic;
-  if (rootTier.isMeritFirst) mainBookId = 'dhammapada';
+  const buildBooksForTradition = (tradEntry) => {
+    const tKey = tradEntry.key;
+    const sc = tradEntry.primarySchool;
 
-  let remedyBookId = 'heart_sutra';
-  let remedyReason = '仅 260 字却直指烦恼源头，帮您在思绪纷杂时迅速做减法、安住当下。';
-  if (rootTier.isMeritFirst) {
-    remedyBookId = 'ksitigarbha';
-    remedyReason = '结合《了凡四训》“命由我作”的积极因果观，为您日常行善培福、稳固生活根基提供清晰参照。';
-  } else if (affliction.remedyKey === 'cool_patience') {
-    remedyBookId = mainBookId === 'shantideva' ? 'surangama' : 'shantideva';
-    remedyReason = remedyBookId === 'shantideva'
-      ? '针对您容易急躁上火的习气，《入菩萨行论·安忍品》堪称为最温柔也最透彻的“止怒降温指南”。'
-      : '针对您心火易浮、定力易散的特征，借《楞严经》收摄心神的理路帮您快速静定下来。';
-  } else if (affliction.remedyKey === 'let_go') {
-    remedyBookId = mainBookId === 'diamond_sutra' ? 'lojong' : 'diamond_sutra';
-    remedyReason = remedyBookId === 'diamond_sutra'
-      ? '针对您主见稳固、容易执著得失的习气，《金刚经》的般若智慧能帮您松开过度紧绷的“我执”。'
-      : '用藏传《修心七要》的精炼转念口诀，在日常细节里练习放下固执与成见。';
-  } else if (affliction.remedyKey === 'grounding') {
-    remedyBookId = (bazi.curDayun && bazi.curDayun.isPressured) ? 'ksitigarbha' : 'amitabha';
-    remedyReason = '针对当下承压感偏强或易内耗的阶段，为您补足内在安全感、培植踏实福德。';
-  } else if (affliction.remedyKey === 'harmonize') {
-    remedyBookId = mainBookId === 'metta' ? 'diamond_sutra' : 'metta';
-    remedyReason = '针对内在拉扯与人际张力，通过南传《慈经》柔和紧绷的心弦，化解隐性对抗。';
-  } else if (affliction.remedyKey === 'detachment') {
-    remedyBookId = mainBookId === 'vimalakirti' ? 'kunzang' : 'vimalakirti';
-    remedyReason = '针对外务繁忙、容易心随境转的日常，学习如何在红尘俗务中保持内心清净通透。';
-  }
+    if (tKey === 'theravada') {
+      const mainId = rootTier.isMeritFirst ? 'dhammapada' : sc.primaryClassic;
+      let remId = 'metta';
+      let remReason = '用《慈经》柔和紧绷的心弦，化解隐性急躁与人际对抗，让内心恢复温润松弛。';
+      if (affliction.remedyKey === 'simplify' || affliction.remedyKey === 'grounding') {
+        remId = mainId === 'satipatthana' ? 'ajahn_chah' : 'satipatthana';
+        remReason = remId === 'satipatthana'
+          ? '针对思虑绵密或内心飘浮，借呼吸与身体觉察迅速把注意力锚定回当下。'
+          : '用阿姜查大师平实生动的森林禅开示，温和化解过度紧绷与精神内耗。';
+      } else if (affliction.remedyKey === 'let_go' || affliction.remedyKey === 'detachment') {
+        remId = mainId === 'ajahn_chah' ? 'dhammapada' : 'ajahn_chah';
+        remReason = '以贴近生活的无常观开示，帮您轻松放下执著与外务攀缘，体会顺其自然的定力。';
+      } else if (mainId === 'metta') {
+        remId = 'dhammapada';
+      }
+      return {
+        tradition: tradEntry,
+        books: [
+          pickBook(mainId, '入门主读', rootTier.isMeritFirst ? '短偈平实直白、零阅读门槛，最宜每日随手翻阅长养善念。' : `最契合南传「${sc.name}」脉络，易懂易行、直入实修。`),
+          pickBook(remId, '对治调心', remReason)
+        ]
+      };
+    }
 
-  // 第三本：确保三本书尽可能横跨南传、汉传、藏传，让用户体会圆融
-  const usedIds = new Set([mainBookId, remedyBookId]);
-  const usedTraditions = new Set([SCRIPTURES_DB[mainBookId].tradition, SCRIPTURES_DB[remedyBookId].tradition]);
-  let bridgeBookId = secondarySchool.primaryClassic;
-  if (usedIds.has(bridgeBookId)) {
-    const missingTradCandidates = [
-      { trad: '南传上座部', id: 'dhammapada' },
-      { trad: '藏传佛教', id: 'lojong' },
-      { trad: '汉传大乘', id: 'heart_sutra' }
-    ];
-    const pick = missingTradCandidates.find(c => !usedTraditions.has(c.trad) && !usedIds.has(c.id))
-      || missingTradCandidates.find(c => !usedIds.has(c.id));
-    bridgeBookId = pick.id;
-  }
+    if (tKey === 'mahayana') {
+      let mainId = rootTier.isMeritFirst ? 'ksitigarbha' : sc.primaryClassic;
+      let remId = 'heart_sutra';
+      let remReason = '仅 260 字却直指烦恼源头，在思绪拥堵或节奏匆忙时帮您迅速做减法、收摄心神。';
+      if (rootTier.isMeritFirst) {
+        remId = 'heart_sutra';
+        remReason = '篇幅极短，配合《了凡四训》日常行善，闲暇抄诵一遍即可渐渐种下清净般若种子。';
+      } else if (affliction.remedyKey === 'cool_patience') {
+        remId = mainId === 'surangama' ? 'heart_sutra' : 'surangama';
+        remReason = '针对心火偏浮、情绪易急的习气，借《楞严经》收摄心神的清凉理路稳住定力。';
+      } else if (affliction.remedyKey === 'let_go') {
+        remId = mainId === 'diamond_sutra' ? 'heart_sutra' : 'diamond_sutra';
+        remReason = '针对主见稳固、容易执著得失的习气，《金刚经》的般若智慧最善帮人松开紧绷“我执”。';
+      } else if (affliction.remedyKey === 'grounding') {
+        remId = mainId === 'ksitigarbha' ? 'amitabha' : 'ksitigarbha';
+        remReason = '针对敏感易疲或承压阶段，结合《了凡四训》培福稳基，补足内心踏实安全感。';
+      } else if (affliction.remedyKey === 'detachment') {
+        remId = mainId === 'vimalakirti' ? 'diamond_sutra' : 'vimalakirti';
+        remReason = '针对外务奔忙的日常，学习维摩诘居士如何在红尘俗务中保持“心净则国土净”。';
+      } else if (mainId === 'heart_sutra') {
+        remId = 'diamond_sutra';
+      }
+      return {
+        tradition: tradEntry,
+        books: [
+          pickBook(mainId, '入门主读', rootTier.isMeritFirst ? '从「命由我作、积善培福」入手，最接地气且充满现实正能量。' : `最贴合汉传「${sc.name}」的修学路数，极易生起共鸣。`),
+          pickBook(remId, '对治调心', remReason)
+        ]
+      };
+    }
 
-  const scriptures = [
-    pickScripture(
-      mainBookId,
-      rootTier.isMeritFirst ? '① 培福启慧主读' : `① 顺性主读（契合${primarySchool.tradition}）`,
-      rootTier.isMeritFirst
-        ? '文字平实短小、毫无晦涩门槛，读完立刻就能用在日常待人接物中。'
-        : `最贴合您的主契法脉「${primarySchool.name.split('·')[1].trim()}」，阅读阻力最小、最易生起欢喜心。`
-    ),
-    pickScripture(remedyBookId, '② 对治调心推荐', remedyReason),
-    pickScripture(
-      bridgeBookId,
-      `③ 跨脉圆融拓展（${SCRIPTURES_DB[bridgeBookId].tradition}）`,
-      `作为辅助视角的跨传承经典，帮您打通南传、汉传与藏传的共通核心——回到自心觉察。`
-    )
-  ];
+    // vajrayana
+    let mainId = rootTier.isMeritFirst ? 'thirtyseven' : sc.primaryClassic;
+    let remId = 'shantideva';
+    let remReason = '藏传四大教派共尊之修心瑰宝，其《安忍品》与《静虑品》专治急躁情绪与内心内耗。';
+    if (rootTier.isMeritFirst) {
+      remId = 'kunzang';
+      remReason = '全书以鲜活生动的故事讲透发心与善行，毫无枯燥晦涩感，最利培福启慧。';
+    } else if (affliction.remedyKey === 'let_go' || affliction.remedyKey === 'harmonize') {
+      remId = mainId === 'lojong' ? 'thirtyseven' : 'lojong';
+      remReason = '针对执念与人际拉扯，用精悍直接的藏传修心口诀练习换位思考、化逆缘为增上缘。';
+    } else if (affliction.remedyKey === 'grounding' || affliction.remedyKey === 'simplify') {
+      remId = mainId === 'lamrim' ? 'thirtyseven' : 'lamrim';
+      remReason = '用清晰稳妥的道次第框架安顿散乱思绪，让每一步修学都踏实有章法。';
+    } else if (mainId === 'shantideva') {
+      remId = 'lojong';
+      remReason = '将《入菩萨行论》的深厚悲智落实为日常随时可用的短句修心口诀。';
+    }
+    return {
+      tradition: tradEntry,
+      books: [
+        pickBook(mainId, '入门主读', rootTier.isMeritFirst ? '仅三十七首温润短偈，句句皆是日常待人接物的修心指南。' : `最贴合藏传「${sc.name}」的闻思与观修重点。`),
+        pickBook(remId, '对治调心', remReason)
+      ]
+    };
+  };
 
-  // 8. 每日「生活修心」极简 4 步日课
+  const scripturesByTradition = orderedTraditions.map(buildBooksForTradition);
+
+  // 9. 每日「生活修心」极简 4 步日课
+  const topBookTitle = scripturesByTradition[0].books[0].title.split('（')[0];
   const dailyPractices = [
     {
       icon: '🌬️',
@@ -1875,7 +2146,7 @@ function computeBuddhistGuide(bazi) {
     {
       icon: '📖',
       title: '片刻法味（每日 3 分钟）',
-      desc: `睡前或晨起少刷一会儿手机，翻读《${scriptures[0].title.replace(/[《》].*/, '').replace('《', '') || '推荐经典'}》一小段，把其中一句温和带入今天的生活。`.replace('《》', scriptures[0].title.split('（')[0])
+      desc: `晨起或睡前少刷一会儿手机，从上方三大传承书单中任选您最方便获取的一本（如${topBookTitle}），每次只读 3–5 句，带入当天的待人接物中细细体味。`
     },
     {
       icon: '🌿',
@@ -1892,23 +2163,21 @@ function computeBuddhistGuide(bazi) {
       icon: '🤝',
       title: rootTier.isMeritFirst ? '培福结缘日行一善（核心功课）' : '广结善缘与随喜回向',
       desc: rootTier.isMeritFirst
-        ? '每天刻意完成一件具体小善：给家人一句真诚暖话、对服务人员微笑道谢、随手帮同事解围或小额行善布施。善根正是在点滴善行中悄悄深厚的。'
+        ? '每天刻意完成一件具体小善：给家人一句真诚暖话、对服务人员微笑道谢、随手帮同事解围或力所能及地助人。善根正是在点滴善行中悄悄深厚的。'
         : '日常多说柔软温和的语言、多随喜赞叹他人的好；睡前静默片刻，愿今日所生起的一点清净与善意，也能带给身边亲友一份安宁。'
     }
   ];
-  // 修正第2条书名拼接确保干净
-  dailyPractices[1].desc = `晨起或睡前少刷一会儿手机，翻读${scriptures[0].title.split('（')[0]}中的一小段（只需 3–5 句），选一句最触动自己的话作为当日心念提醒。`;
 
   return {
     radar,
+    overallScore,
+    overallEval,
+    topAgeWindows,
     rootTier,
-    quietRootScore,
     affliction,
-    traditions,
-    primarySchool,
-    secondarySchool,
+    orderedTraditions,
     vehicle,
-    scriptures,
+    scripturesByTradition,
     dailyPractices
   };
 }
@@ -1964,7 +2233,7 @@ function runCalculation() {
   }
 
   if (!APP_STATE.gender) {
-    showFormError('请选择性别（男 / 女）以准确结合当下大运阶段');
+    showFormError('请选择性别（男 / 女）以准确推算大运顺逆与遇缘岁数区间');
     return;
   }
   showFormError('');
@@ -2020,7 +2289,7 @@ function runCalculation() {
   }
 }
 
-/* -------------------- 渲染板块一：精简关联四柱简盘 -------------------- */
+/* -------------------- 渲染板块一：精简关联四柱 + 完整展开每个关联因缘信号释义 -------------------- */
 function renderCompactBaZi(res) {
   const { applyDst, tstInfo, cityName, lunarStr, bazi } = res;
   const gLabel = APP_STATE.gender === 'male' ? '乾造' : '坤造';
@@ -2056,7 +2325,6 @@ function renderCompactBaZi(res) {
     `;
   }).join('');
 
-  // 紧凑五行能量条 + 与佛学关联的关键线索
   const wxStrip = WX_ORDER.map(w => `
     <span class="inline-flex items-center gap-1 text-xs">
       <strong class="${WX_COLOR_CLASS[w]}">${w}</strong>
@@ -2064,24 +2332,56 @@ function renderCompactBaZi(res) {
     </span>
   `).join('<span class="text-stone-300 dark:text-stone-600">·</span>');
 
-  const starList = Array.from(bazi.dharmaStars);
-  const starStr = starList.length
-    ? starList.map(s => `<span class="px-2 py-0.5 rounded-full text-[11px] bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200">${s}</span>`).join(' ')
-    : '<span class="text-xs text-stone-500">原局平实务实，无特殊出世偏星</span>';
+  // 收集全部已触发的关联因缘信号并逐一展开释义
+  const signalItems = [];
+  bazi.dharmaStarsMap.forEach((locSet, name) => {
+    const info = STAR_DHARMA_EXPLAIN[name];
+    if (info) {
+      signalItems.push({ name, locs: Array.from(locSet).join(' / '), short: info.short, desc: info.desc });
+    }
+  });
+  if (bazi.hasTianMen) {
+    const info = STAR_DHARMA_EXPLAIN['乾宫天门(戌亥)'];
+    signalItems.push({ name: '乾宫天门(戌亥)', locs: '原局戌亥双见', short: info.short, desc: info.desc });
+  }
+
+  const pillsHtml = signalItems.length
+    ? signalItems.map(s => `<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-card-dark border border-sandal-200 dark:border-sandal-700/60 text-stone-800 dark:text-stone-100">${s.name}</span>`).join(' ')
+    : '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-medium bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200">平实厚德底色</span>';
+
+  const detailListHtml = signalItems.length
+    ? signalItems.map(s => `
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-card-dark/80 border border-warmborder/70 dark:border-warmborder-dark text-xs leading-relaxed">
+          <div class="flex flex-wrap items-center justify-between gap-1 mb-0.5">
+            <span><strong class="text-zen-800 dark:text-sandal-200">${s.name}</strong><span class="text-sandal-700 dark:text-sandal-300 ml-1.5">· ${s.short}</span></span>
+            <span class="text-[10px] text-stone-400 dark:text-stone-500">${s.locs}</span>
+          </div>
+          <p class="text-stone-600 dark:text-stone-300">${s.desc}</p>
+        </div>
+      `).join('')
+    : `
+        <div class="p-2.5 rounded-xl bg-white/85 dark:bg-card-dark/80 border border-warmborder/70 dark:border-warmborder-dark text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+          <strong class="text-zen-800 dark:text-sandal-200">平实厚德底色：</strong>四柱不带奇偏出世之星，反显踏实稳健、不猎奇、不走极端。在日常伦理、多行善事与平实经论中循序渐进，最易修得稳固长久的安乐。
+        </div>
+      `;
 
   document.getElementById('compactBaziSummary').innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400">
       <span>真太阳时：<strong class="text-stone-800 dark:text-stone-100">${fmtParts(tstInfo.tstParts)}</strong>（${cityName}${applyDst ? '，已扣夏令时' : ''}）</span>
       <span>农历：${lunarStr}</span>
     </div>
-    <div class="flex flex-wrap items-center gap-2 pt-1.5 border-t border-warmborder/70 dark:border-warmborder-dark">
+    <div class="flex flex-wrap items-center gap-2 pt-2 border-t border-warmborder/70 dark:border-warmborder-dark">
       <span class="text-xs text-stone-500 dark:text-stone-400">五行底色：</span>
       ${wxStrip}
     </div>
-    <div class="flex flex-wrap items-center gap-1.5 pt-1.5 border-t border-warmborder/70 dark:border-warmborder-dark">
-      <span class="text-xs text-stone-500 dark:text-stone-400">关联因缘信号：</span>
-      ${starStr}
-      ${bazi.hasTianMen ? '<span class="px-2 py-0.5 rounded-full text-[11px] bg-zen-100 dark:bg-zen-900/50 text-zen-700 dark:text-zen-200">乾宫天门(戌亥)</span>' : ''}
+    <div class="pt-2 border-t border-warmborder/70 dark:border-warmborder-dark space-y-2">
+      <div class="flex flex-wrap items-center gap-1.5">
+        <span class="text-xs font-medium text-stone-600 dark:text-stone-300">关联因缘信号与释义：</span>
+        ${pillsHtml}
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 pt-0.5">
+        ${detailListHtml}
+      </div>
     </div>
   `;
 }
@@ -2143,26 +2443,84 @@ function renderRadarChart(radar) {
 
 /* -------------------- 渲染板块二至六：佛学修学契机全指南 -------------------- */
 function renderBuddhistGuide(res) {
-  const { bazi, guide } = res;
+  const { guide } = res;
 
-  // 板块二：心性根器与善根契机
+  // 板块二：头部徽章 + 综合契机总评分 & 遇缘岁数区间
   const badge = document.getElementById('rootTierBadge');
   badge.className = 'text-xs font-semibold px-3 py-1 rounded-full ' + guide.rootTier.badgeCls;
   badge.textContent = guide.rootTier.label;
 
-  renderRadarChart(guide.radar);
+  const ageWindowsHtml = guide.topAgeWindows.map(w => `
+    <div class="p-3 rounded-xl bg-white/85 dark:bg-card-dark/80 border ${w.isCurrent ? 'border-zen-500/70 dark:border-sandal-400/70' : 'border-warmborder/80 dark:border-warmborder-dark'}">
+      <div class="flex flex-wrap items-center justify-between gap-1.5 mb-1">
+        <span class="font-serif font-bold text-xs sm:text-sm text-stone-900 dark:text-stone-50">
+          约 ${w.sAge}–${w.eAge} 岁（${w.pillar}大运 · ${w.startYear}–${w.endYear}）
+        </span>
+        ${w.isCurrent ? '<span class="px-2 py-0.5 rounded-full text-[10px] font-semibold bg-zen-600 text-white">当下正值此缘</span>' : ''}
+      </div>
+      <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">${w.reasonText}</p>
+    </div>
+  `).join('');
 
+  document.getElementById('overallAffinityBanner').innerHTML = `
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4 pb-4 border-b border-zen-200/70 dark:border-warmborder-dark">
+      <div class="flex items-center gap-3.5 shrink-0">
+        <div class="w-16 h-16 rounded-2xl bg-gradient-to-br from-zen-600 to-zen-800 dark:from-sandal-500 dark:to-sandal-700 text-white flex flex-col items-center justify-center shadow-sm">
+          <span class="font-serif text-2xl font-bold leading-none">${guide.overallScore}</span>
+          <span class="text-[10px] opacity-85 mt-0.5">契机总评</span>
+        </div>
+        <div>
+          <div class="text-[11px] text-stone-500 dark:text-stone-400">综合全盘四柱因缘评估（非五维均值）</div>
+          <div class="font-serif text-base sm:text-lg font-bold text-zen-800 dark:text-sandal-200 mt-0.5">${guide.overallEval.level}</div>
+        </div>
+      </div>
+      <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed sm:border-l sm:border-zen-200/80 dark:sm:border-warmborder-dark sm:pl-4">
+        ${guide.overallEval.note}
+      </p>
+    </div>
+    <div class="pt-3.5">
+      <div class="text-xs font-bold text-zen-800 dark:text-sandal-300 mb-2 flex items-center gap-1.5">
+        <span>⏳</span> 有机会接触或深入佛法的推测岁数区间（依大运因缘流转）
+      </div>
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
+        ${ageWindowsHtml}
+      </div>
+    </div>
+  `;
+
+  // 渲染雷达图 & 五维完整折叠说明
+  renderRadarChart(guide.radar);
+  document.getElementById('dimLegendBox').innerHTML = Object.values(RADAR_DIM_EXPLAIN).map(d =>
+    `<div><strong class="text-stone-800 dark:text-stone-100">${d.name}：</strong>${d.short}——${d.desc}</div>`
+  ).join('');
+
+  // 渲染顺性优势维度详解（展开具体说明每一个优势维度的含义）
   const topTwoDims = [...guide.radar].sort((a, b) => b.score - a.score).slice(0, 2);
+  const topDimDetailsHtml = topTwoDims.map(d => {
+    const meta = RADAR_DIM_EXPLAIN[d.key];
+    return `
+      <div class="p-2.5 rounded-xl bg-white/85 dark:bg-card-dark/80 border border-warmborder/70 dark:border-warmborder-dark">
+        <div class="text-xs font-bold text-zen-800 dark:text-sandal-200 mb-0.5">
+          【${meta.name} · ${d.score}分】<span class="font-normal text-sandal-700 dark:text-sandal-300">${meta.short}</span>
+        </div>
+        <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">${meta.desc}</p>
+      </div>
+    `;
+  }).join('');
+
   document.getElementById('rootInsightWrap').innerHTML = `
     <div class="p-3.5 rounded-2xl bg-ivory/75 dark:bg-stone-800/50 border border-warmborder dark:border-warmborder-dark">
       <div class="text-xs font-bold text-zen-700 dark:text-sandal-300 mb-1">当下善根与契机观察</div>
       <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${guide.rootTier.summary}</p>
     </div>
-    <div class="p-3.5 rounded-2xl bg-ivory/75 dark:bg-stone-800/50 border border-warmborder dark:border-warmborder-dark">
-      <div class="text-xs font-bold text-zen-700 dark:text-sandal-300 mb-1">顺性优势维度：${topTwoDims.map(d => `${d.label}(${d.score})`).join(' · ')}</div>
-      <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
-        你在「${topTwoDims[0].label}」与「${topTwoDims[1].label}」上先天反应最敏锐，沿着这两个入口接触佛学，最容易产生“原来如此”的共鸣与法喜。
+    <div class="p-3.5 rounded-2xl bg-ivory/75 dark:bg-stone-800/50 border border-warmborder dark:border-warmborder-dark space-y-2">
+      <div class="text-xs font-bold text-zen-700 dark:text-sandal-300">
+        顺性优势维度详解：${topTwoDims.map(d => `【${d.label}】`).join(' 与 ')}
+      </div>
+      <p class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed">
+        你在以下两个维度上先天感知最为敏锐，沿着这两个入口亲近佛法，最容易生起“原来如此”的共鸣与法喜：
       </p>
+      <div class="space-y-2">${topDimDetailsHtml}</div>
     </div>
     <div class="p-3.5 rounded-2xl bg-sandal-50/80 dark:bg-sandal-700/20 border border-sandal-200/80 dark:border-sandal-700/60">
       <div class="text-xs font-bold text-sandal-700 dark:text-sandal-200 mb-1">现前首要对治习气：${guide.affliction.title}</div>
@@ -2170,16 +2528,16 @@ function renderBuddhistGuide(res) {
     </div>
   `;
 
-  // 若属于尘缘较重/根器暂浅阶段，前置温和高亮提示
+  // 尘缘正浓 / 培福先行时的温和前置引导
   const spot = document.getElementById('meritFirstSpotlight');
-  if (guide.rootTier.isMeritFirst) {
+  if (guide.rootTier.isMeritFirst || guide.overallScore < 70) {
     spot.classList.remove('hidden');
     spot.innerHTML = `
       <div class="flex items-start gap-2.5">
         <span class="text-lg leading-none mt-0.5">🌱</span>
         <div class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
-          <strong class="text-sandal-700 dark:text-sandal-200">现前修学建议 · 福德先行：</strong>
-          眼下不必勉强自己硬啃艰深经论或追求漫长静坐。把日常的<strong>多行善事、言语温和、孝亲敬长、主动帮人、广结善缘</strong>当作最好的修行功课，福德厚实后，清净慧根自然水到渠成。下方推荐的法脉与书单也已为您优先筛选最接地气、零门槛的入门切口。
+          <strong class="text-sandal-700 dark:text-sandal-200">培福养根小贴士：</strong>
+          眼下不必勉强自己硬啃艰深经论或追求漫长静坐。把日常的<strong>多行善事、存善念、言语温和、孝亲敬长、主动帮人、广结善缘</strong>当作最好的修行功课，福德厚实后，清净慧根自然水到渠成。
         </div>
       </div>
     `;
@@ -2187,41 +2545,40 @@ function renderBuddhistGuide(res) {
     spot.classList.add('hidden');
   }
 
-  // 板块三：三大传承契合度条 + 主/辅宗派卡片 + 乘次切入
-  document.getElementById('traditionBarsWrap').innerHTML = guide.traditions.map((tr, i) => `
-    <div class="p-3.5 rounded-2xl border ${i === 0 ? 'border-zen-500/70 bg-zen-50/70 dark:bg-zen-900/35' : 'border-warmborder dark:border-warmborder-dark bg-ivory/60 dark:bg-stone-800/45'}">
-      <div class="flex items-center justify-between gap-2 mb-1">
-        <span class="font-serif font-bold text-sm text-stone-900 dark:text-stone-100">${tr.name}</span>
-        <span class="text-xs font-bold" style="color:${tr.color};">${tr.score}%</span>
-      </div>
-      <div class="text-[11px] text-stone-500 dark:text-stone-400 mb-2">${tr.sub}</div>
-      <div class="w-full h-2 rounded-full bg-stone-200/80 dark:bg-stone-700/70 overflow-hidden">
-        <div class="h-full rounded-full transition-all duration-500" style="width:${tr.score}%; background-color:${tr.color};"></div>
-      </div>
-    </div>
-  `).join('');
+  // 板块三：三大传承上下顺次展示（彻底去除具体百分比数字）
+  const orderAffinityTag = ['尤为相应', '圆融相应', '随缘契入'];
+  document.getElementById('threeTraditionsCardsWrap').innerHTML = guide.orderedTraditions.map((tr, idx) => {
+    const sc = tr.primarySchool;
+    const altHtml = tr.altSchool
+      ? `<div class="mt-2 pt-2 border-t border-warmborder/60 dark:border-warmborder-dark/80 text-xs text-stone-500 dark:text-stone-400">
+           <strong class="text-stone-700 dark:text-stone-200">同传承可兼参方向：</strong>${tr.altSchool.name}（${tr.altSchool.tagline}）
+         </div>`
+      : '';
 
-  const renderSchoolCard = (sc, roleBadge, isPrimary) => `
-    <div class="p-4 sm:p-5 rounded-2xl border ${isPrimary ? 'border-zen-500/60 dark:border-sandal-400/60 bg-gradient-to-br from-zen-50/80 via-white to-sandal-50/60 dark:from-zen-900/35 dark:via-card-dark dark:to-sandal-700/15 shadow-sm' : 'border-warmborder dark:border-warmborder-dark bg-ivory/60 dark:bg-stone-800/45'}">
-      <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${isPrimary ? 'bg-zen-600 text-white' : 'bg-sandal-100 dark:bg-sandal-700/40 text-sandal-700 dark:text-sandal-200'}">${roleBadge}</span>
-          <h3 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">${sc.name}</h3>
+    return `
+      <div class="p-4 sm:p-5 rounded-2xl border ${idx === 0 ? 'border-zen-500/70 dark:border-sandal-400/70 shadow-sm' : tr.borderCls} ${idx === 0 ? 'bg-gradient-to-br from-zen-50/70 via-white to-sandal-50/60 dark:from-zen-900/30 dark:via-card-dark dark:to-sandal-700/15' : 'bg-ivory/60 dark:bg-stone-800/45'}">
+        <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${tr.badgeCls}">${tr.name}</span>
+            <h3 class="font-serif text-base sm:text-lg font-bold text-stone-900 dark:text-stone-50">${sc.name}</h3>
+          </div>
+          <span class="text-[11px] px-2.5 py-0.5 rounded-full bg-white/90 dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-zen-700 dark:text-sandal-200 font-medium">${orderAffinityTag[idx]}</span>
         </div>
-        <span class="text-xs font-semibold text-zen-700 dark:text-sandal-300">契合度 ${sc.score}%</span>
+
+        <div class="text-xs text-sandal-700 dark:text-sandal-300 font-medium mb-2.5">${sc.tagline}</div>
+
+        <div class="space-y-2 text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">
+          <p><strong class="text-stone-900 dark:text-stone-100">传承脉络与门派介绍：</strong>${sc.intro}</p>
+          <p class="pt-2 border-t border-warmborder/70 dark:border-warmborder-dark text-stone-600 dark:text-stone-300">
+            <strong class="text-stone-900 dark:text-stone-100">与你因缘相应处：</strong>${sc.reason}
+          </p>
+        </div>
+        ${altHtml}
       </div>
-      <div class="text-xs text-sandal-700 dark:text-sandal-300 font-medium mb-2">${sc.tagline}</div>
-      <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed mb-2">${sc.styleSummary}</p>
-      <p class="text-xs sm:text-sm text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-warmborder/70 dark:border-warmborder-dark">
-        <strong class="text-stone-900 dark:text-stone-100">契合缘由：</strong>${sc.reason}
-      </p>
-    </div>
-  `;
+    `;
+  }).join('');
 
-  document.getElementById('schoolsCardsWrap').innerHTML =
-    renderSchoolCard(guide.primarySchool, '主契入门法脉', true) +
-    renderSchoolCard(guide.secondarySchool, '辅助圆融法脉', false);
-
+  // 当下切入乘次 / 修学重心
   const vh = guide.vehicle;
   document.getElementById('vehicleGuidanceWrap').innerHTML = `
     <div class="flex flex-wrap items-center justify-between gap-2 mb-2">
@@ -2234,32 +2591,38 @@ function renderBuddhistGuide(res) {
     <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed"><strong>实修把握要点：</strong>${vh.guide}</p>
   `;
 
-  // 板块四：跨三大传承定制经典书单
-  const tradTagCls = {
-    '南传上座部': 'bg-zen-100 text-zen-800 dark:bg-zen-900/60 dark:text-zen-200',
-    '汉传大乘': 'bg-sandal-100 text-sandal-700 dark:bg-sandal-700/35 dark:text-sandal-200',
-    '藏传佛教': 'bg-plum-100 text-plum-800 dark:bg-plum-900/60 dark:text-plum-200'
-  };
+  // 板块四：按南传、藏传、汉传各自单独推荐书单
+  document.getElementById('scripturesByTraditionWrap').innerHTML = guide.scripturesByTradition.map(group => {
+    const tr = group.tradition;
+    const booksHtml = group.books.map(bk => `
+      <div class="p-3.5 rounded-xl bg-white/90 dark:bg-card-dark/85 border border-warmborder/80 dark:border-warmborder-dark space-y-1.5">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2 flex-wrap">
+            <span class="px-2 py-0.5 rounded-md text-[11px] font-semibold bg-ivory dark:bg-stone-800 text-zen-700 dark:text-sandal-300 border border-warmborder dark:border-warmborder-dark">${bk.role}</span>
+            <h4 class="font-serif text-sm sm:text-base font-bold text-stone-900 dark:text-stone-50">${bk.title}</h4>
+          </div>
+          <span class="text-[11px] text-stone-400 dark:text-stone-500">${bk.tag}</span>
+        </div>
+        <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${bk.core}</p>
+        <div class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-1.5 border-t border-warmborder/60 dark:border-warmborder-dark space-y-0.5">
+          <div><strong class="text-stone-800 dark:text-stone-100">契合你的因缘：</strong>${bk.fitReason}</div>
+          <div><strong class="text-zen-700 dark:text-sandal-300">入门读法建议：</strong>${bk.howToRead}</div>
+        </div>
+      </div>
+    `).join('');
 
-  document.getElementById('scripturesWrap').innerHTML = guide.scriptures.map(bk => `
-    <div class="p-4 rounded-2xl bg-ivory/70 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark space-y-2">
-      <div class="flex flex-wrap items-center justify-between gap-2">
-        <div class="flex items-center gap-2 flex-wrap">
-          <span class="text-xs font-semibold text-zen-700 dark:text-sandal-300">${bk.roleLabel}</span>
-          <h3 class="font-serif text-base font-bold text-stone-900 dark:text-stone-50">${bk.title}</h3>
+    return `
+      <div class="p-4 rounded-2xl ${tr.accentBg} border ${tr.borderCls} space-y-3">
+        <div class="flex flex-wrap items-center justify-between gap-2">
+          <div class="flex items-center gap-2">
+            <span class="px-2.5 py-0.5 rounded-full text-xs font-semibold ${tr.badgeCls}">${tr.name}</span>
+            <span class="text-xs text-stone-500 dark:text-stone-400">对应推荐：${tr.primarySchool.name}</span>
+          </div>
         </div>
-        <div class="flex items-center gap-1.5">
-          <span class="text-[11px] px-2 py-0.5 rounded-full font-medium ${tradTagCls[bk.tradition] || ''}">${bk.tradition}</span>
-          <span class="text-[11px] px-2 py-0.5 rounded-full bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-500 dark:text-stone-400">${bk.tag}</span>
-        </div>
+        <div class="grid grid-cols-1 gap-2.5">${booksHtml}</div>
       </div>
-      <p class="text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-relaxed">${bk.core}</p>
-      <div class="text-xs text-stone-600 dark:text-stone-300 leading-relaxed pt-2 border-t border-warmborder/70 dark:border-warmborder-dark space-y-1">
-        <div><strong class="text-stone-800 dark:text-stone-100">与你的因缘契合：</strong>${bk.fitReason}</div>
-        <div><strong class="text-zen-700 dark:text-sandal-300">入门读法建议：</strong>${bk.howToRead}</div>
-      </div>
-    </div>
-  `).join('');
+    `;
+  }).join('');
 
   // 板块五：每日极简修心实操
   document.getElementById('dailyPracticeWrap').innerHTML = guide.dailyPractices.map(dp => `
@@ -2272,9 +2635,9 @@ function renderBuddhistGuide(res) {
     </div>
   `).join('');
 
-  // 板块六：动态补充说明（福德先行分支 vs 常规培福提醒）
+  // 板块六：动态补充说明
   const specialBox = document.getElementById('closingSpecialNote');
-  if (guide.rootTier.isMeritFirst) {
+  if (guide.rootTier.isMeritFirst || guide.overallScore < 70) {
     specialBox.className = 'p-4 rounded-2xl bg-amber-50/85 dark:bg-amber-950/35 border border-amber-300/80 dark:border-amber-700/70 text-xs sm:text-sm text-stone-700 dark:text-stone-200 leading-7 space-y-2';
     specialBox.innerHTML = `
       <div class="font-serif font-bold text-amber-900 dark:text-amber-200">特别提醒：福德先行，广结善缘即是修行</div>
@@ -2345,8 +2708,11 @@ function copyBriefReport() {
   }
   const { tstInfo, cityName, lunarStr, bazi, guide } = APP_STATE.lastResult;
   const fourStr = bazi.pillars.map(p => p.gan + p.zhi).join('  ');
-  const tradStr = guide.traditions.map(t => `${t.name} ${t.score}%`).join(' · ');
-  const booksStr = guide.scriptures.map(b => `${b.roleLabel}：${b.title}`).join('\n');
+  const ageStr = guide.topAgeWindows.map(w => `约${w.sAge}–${w.eAge}岁(${w.pillar}大运)`).join('、');
+  const tradLines = guide.orderedTraditions.map((tr, i) => `${i + 1}. ${tr.name}：${tr.primarySchool.name}`).join('\n');
+  const bookLines = guide.scripturesByTradition.map(g =>
+    `• ${g.tradition.name}：${g.books.map(b => b.title.split('（')[0]).join(' / ')}`
+  ).join('\n');
 
   const brief = [
     `【四柱因缘与佛学修学契机指南 · 简报】`,
@@ -2354,19 +2720,18 @@ function copyBriefReport() {
     `对应农历：${lunarStr}`,
     `现前四柱：${fourStr}（${bazi.dayPillar}日主 · ${bazi.strengthTier}）`,
     `────────────────`,
-    `【当下善根契机】${guide.rootTier.label}`,
-    `首要对治习气：${guide.affliction.title}`,
-    `三大传承契合度：${tradStr}`,
-    `主契入门法脉：${guide.primarySchool.name}（${guide.primarySchool.score}%）`,
-    `辅助圆融法脉：${guide.secondarySchool.name}（${guide.secondarySchool.score}%）`,
+    `【综合契机总评】${guide.overallScore}分 · ${guide.overallEval.level}`,
+    `【遇缘推测岁数区间】${ageStr}`,
+    `【当下善根与习气】${guide.rootTier.label} · 首要对治：${guide.affliction.title}`,
+    `────────────────`,
+    `【三大传承相应顺次（无分高下，唯论应机）】`,
+    tradLines,
     `当下切入乘次：${guide.vehicle.name}`,
     `────────────────`,
-    `【契机入门书单】`,
-    booksStr,
+    `【三大传承独立入门书单】`,
+    bookLines,
     `────────────────`,
-    guide.rootTier.isMeritFirst
-      ? `特别提醒：眼下最契合「福德先行」，日常多行善事、广结善缘即是最好修行，待福德厚实再深研经典水到渠成。`
-      : `修学寄语：法门平等，无有高下。佛法重在修心而非求神拜佛，愿借当下因缘，在日常生活中修得清净与从容。`
+    `佛法无有高下，南传、汉传、藏传皆是佛陀依因缘所说方便法。只要直指本心、契合三法印，皆为佛陀正法。日常多行善事、广结善缘即是最好修行。`
   ].join('\n');
 
   const fallbackCopy = () => {

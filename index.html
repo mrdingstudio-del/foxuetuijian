@@ -71,6 +71,10 @@
   <!-- 高清长图导出库（主备双 CDN 自动容灾） -->
   <script src="https://cdn.jsdelivr.net/npm/html2canvas@1.4.1/dist/html2canvas.min.js"
     onerror="var s=document.createElement('script');s.src='https://unpkg.com/html2canvas@1.4.1/dist/html2canvas.min.js';document.head.appendChild(s);"></script>
+  <!-- 支付宝链接二维码自动生成兜底库（主备双 CDN） -->
+  <script src="https://cdn.jsdelivr.net/npm/qrcodejs@1.0.0/qrcode.min.js"
+    onload="window.onQrLibReady && window.onQrLibReady()"
+    onerror="var s=document.createElement('script');s.src='https://unpkg.com/qrcodejs@1.0.0/qrcode.min.js';s.onload=function(){window.onQrLibReady && window.onQrLibReady();};document.head.appendChild(s);"></script>
 
   <style>
     html { font-size: 16px; }
@@ -365,7 +369,7 @@
           <!-- 左侧：五维心性雷达图 + 两大先天优势亮点胶囊 + 全部五维折叠说明 -->
           <div class="md:col-span-5 p-4 rounded-2xl bg-ivory/75 dark:bg-stone-800/45 border border-warmborder dark:border-warmborder-dark flex flex-col items-center">
             <div class="text-sm font-bold text-stone-800 dark:text-stone-100 mb-1">五维先天心性图谱</div>
-            <div id="radarChartWrap" class="w-full max-w-[290px]"></div>
+            <div id="radarChartWrap" class="w-full max-w-[360px]"></div>
 
             <!-- 雷达图正下方：两大优势色块标签（视觉聚焦且填平空白） -->
             <div id="radarTopPills" class="w-full mt-3 pt-3 border-t border-warmborder/80 dark:border-warmborder-dark"></div>
@@ -488,28 +492,204 @@
         <div id="closingSpecialNote" class="p-4 sm:p-5 rounded-2xl border text-sm sm:text-base leading-8"></div>
       </section>
 
+      <!-- 导出长图时保留的克制署名水印（长图内不含打赏与联系卡片） -->
+      <div class="text-center text-xs text-stone-400 dark:text-stone-500 pt-1 pb-2 tracking-wide">
+        Vikivi Manase · 四柱因缘与佛学修心指南 · Designed by AlanLee
+      </div>
+
       <!-- ==================== 底部操作按钮 ==================== -->
-      <div class="no-print space-y-3 pt-1 pb-8">
+      <div class="no-print space-y-3 pt-1 pb-4">
         <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
           <button type="button" id="saveImgBtn" onclick="exportLongImage()"
-            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-widest text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all">
+            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-widest text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all cursor-pointer">
             一键保存修心长图
           </button>
           <button type="button" onclick="copyBriefReport()"
-            class="w-full py-3.5 rounded-2xl bg-sandal-50 dark:bg-sandal-700/25 hover:bg-sandal-100 dark:hover:bg-sandal-700/40 border border-sandal-200 dark:border-sandal-700 text-stone-800 dark:text-sandal-100 font-semibold tracking-widest text-base active:scale-[0.99] transition-all">
+            class="w-full py-3.5 rounded-2xl bg-sandal-50 dark:bg-sandal-700/25 hover:bg-sandal-100 dark:hover:bg-sandal-700/40 border border-sandal-200 dark:border-sandal-700 text-stone-800 dark:text-sandal-100 font-semibold tracking-widest text-base active:scale-[0.99] transition-all cursor-pointer">
             复制文字版简报
           </button>
         </div>
         <button type="button" onclick="resetAll()"
-          class="w-full py-3 rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-ivory dark:hover:bg-stone-800 text-sm sm:text-base font-medium transition">
+          class="w-full py-3 rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-ivory dark:hover:bg-stone-800 text-sm sm:text-base font-medium transition cursor-pointer">
           清空重置，测算下一位
         </button>
       </div>
     </div>
 
+    <!-- ==================== 关于 Vikivi Manase、意见反馈与打赏作者（导出长图时自动隐藏） ==================== -->
+    <section id="aboutSupportSection" class="no-print mt-8 soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-5 sm:p-6 space-y-5">
+      <!-- 顶部标题 -->
+      <div class="flex flex-wrap items-start justify-between gap-3">
+        <div>
+          <div class="inline-flex items-center gap-1.5 px-2.5 py-0.5 rounded-full bg-zen-50 dark:bg-zen-900/50 text-zen-700 dark:text-zen-200 border border-zen-200 dark:border-zen-800 text-xs font-semibold mb-2">
+            <span>☸</span>
+            <span>关于设计者与打赏支持</span>
+          </div>
+          <h2 class="font-serif text-xl sm:text-2xl font-bold text-stone-900 dark:text-stone-50">
+            关于 Vikivi Manase
+          </h2>
+          <p class="text-xs sm:text-sm text-stone-500 dark:text-stone-400 mt-1">
+            由 <strong class="text-stone-700 dark:text-stone-200">AlanLee</strong> 设计与维护 · 100% 免费 · 无广告
+          </p>
+        </div>
+      </div>
+
+      <!-- 系统命名缘起 -->
+      <div class="p-4 sm:p-5 rounded-2xl bg-sandal-50/80 dark:bg-sandal-700/15 border border-sandal-200/80 dark:border-sandal-700/50 space-y-1.5">
+        <div class="font-serif text-sm sm:text-base font-bold text-sandal-700 dark:text-sandal-200 flex items-center gap-2">
+          <span>✦</span> 为什么取名为「Vikivi Manase」？
+        </div>
+        <p class="text-sm sm:text-base text-stone-700 dark:text-stone-200 leading-8">
+          <strong>Vikivi Manase</strong> 的名称源自佛教中的一句咒语，大意是<strong>破除第七意识（末那识）深层的我执，让我们回归清净本我</strong>。这也正是整套系统的初衷：借四柱八字当作一面镜子，看清自己的性格惯性与老习惯，而不是被宿命标签框住，一步步回到清醒自在的本心。
+        </p>
+      </div>
+
+      <!-- 双栏卡片：使用反馈与深度咨询 ＋ 打赏作者（方案二） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <!-- 左卡：意见反馈、联系邮箱与有偿八字分析 -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-ivory/75 dark:bg-stone-800/50 border border-warmborder dark:border-warmborder-dark flex flex-col justify-between gap-4">
+          <div class="space-y-3 text-sm text-stone-700 dark:text-stone-200 leading-7">
+            <div>
+              <h3 class="font-serif text-base font-bold text-stone-900 dark:text-stone-50 mb-1">
+                使用反馈与深度咨询
+              </h3>
+              <p>
+                若在使用上遇到任何问题，或有任何想法与改进建议，都非常欢迎来信反馈给我们。
+              </p>
+            </div>
+            <div class="pt-2.5 border-t border-warmborder/80 dark:border-warmborder-dark">
+              <p>
+                <strong class="text-stone-900 dark:text-stone-50">进阶八字命理服务：</strong>如果您也喜欢八字推算，或想针对事业发展、感情婚姻、流年大运等其他方面获得更详尽的个人命理分析，我们也有提供专业的有偿咨询服务，欢迎通过邮箱联系洽询。
+              </p>
+            </div>
+          </div>
+
+          <!-- 防爬虫联系邮箱栏 -->
+          <div class="space-y-2 pt-1">
+            <div class="text-xs font-medium text-stone-500 dark:text-stone-400">联系邮箱</div>
+            <div class="flex flex-wrap items-center gap-2">
+              <div id="authorEmailDisplay" class="flex-1 min-w-[180px] px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-xs sm:text-sm font-mono text-stone-800 dark:text-stone-100 select-all truncate">
+                加载邮箱中...
+              </div>
+              <button type="button" onclick="copyAuthorEmail()"
+                class="px-3 py-2 rounded-xl bg-white dark:bg-card-dark border border-warmborder dark:border-warmborder-dark hover:bg-zen-50 dark:hover:bg-stone-700 text-xs font-semibold text-zen-700 dark:text-sandal-200 transition cursor-pointer">
+                复制
+              </button>
+              <a id="authorEmailLink" href="#"
+                class="px-3 py-2 rounded-xl bg-zen-600 hover:bg-zen-700 text-white text-xs font-semibold transition">
+                发邮件
+              </a>
+            </div>
+          </div>
+        </div>
+
+        <!-- 右卡：打赏作者 · AlanLee（方案二） -->
+        <div class="p-4 sm:p-5 rounded-2xl bg-zen-50/65 dark:bg-zen-900/25 border border-zen-200/80 dark:border-zen-800/80 flex flex-col justify-between gap-4">
+          <div class="space-y-2 text-sm text-stone-700 dark:text-stone-200 leading-7">
+            <h3 class="font-serif text-base font-bold text-stone-900 dark:text-stone-50">
+              打赏作者 · AlanLee
+            </h3>
+            <p>
+              工具免费开放使用，无任何广告。觉得好用的话，欢迎随心打赏一杯茶钱，支持作者继续维护这个小项目。
+            </p>
+          </div>
+
+          <div class="space-y-2.5 pt-1">
+            <button type="button" onclick="openTipModal('wechat')"
+              class="w-full py-2.5 px-4 rounded-xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white text-sm font-semibold shadow-sm flex items-center justify-center gap-2 transition active:scale-[0.99] cursor-pointer">
+              <span>🍵</span>
+              <span>打赏一杯茶钱</span>
+            </button>
+            <div class="flex items-center justify-between gap-2 text-xs text-stone-500 dark:text-stone-400 px-0.5">
+              <span>支持微信赞赏码 · 支付宝直达</span>
+              <a href="https://qr.alipay.com/fkx19656mw4jiipnnwclkd7?t=1796374143964" target="_blank" rel="noopener noreferrer"
+                class="text-zen-700 dark:text-sandal-300 font-semibold hover:underline">
+                直接打开支付宝 →
+              </a>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <footer class="no-print text-center text-xs sm:text-sm text-stone-400 dark:text-stone-500 py-5">
-      Vikivi Manase 四柱因缘与佛学修心指南 · 传统文化与修心参考 · 纯前端本地演算
+      Vikivi Manase · Designed by AlanLee · 传统文化与修心参考 · 纯前端本地演算
     </footer>
+  </div>
+
+  <!-- ==================== 微信赞赏 / 支付宝单码切换弹窗（防长按识别冲突） ==================== -->
+  <div id="tipModal" role="dialog" aria-modal="true" aria-labelledby="tipModalTitle"
+    onclick="if(event.target === this) closeTipModal()"
+    class="no-print hidden fixed inset-0 z-50 bg-stone-950/60 backdrop-blur-xs flex items-center justify-center p-4">
+    <div class="w-full max-w-sm rounded-3xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark shadow-2xl overflow-hidden">
+      <!-- 弹窗顶部 -->
+      <div class="px-5 pt-5 pb-3.5 flex items-center justify-between border-b border-warmborder/70 dark:border-warmborder-dark">
+        <div>
+          <h3 id="tipModalTitle" class="font-serif text-lg font-bold text-stone-900 dark:text-stone-50">打赏作者 · AlanLee</h3>
+          <p class="text-xs text-stone-500 dark:text-stone-400 mt-0.5">感谢支持，单码展示方便微信长按识别</p>
+        </div>
+        <button type="button" onclick="closeTipModal()" aria-label="关闭打赏弹窗"
+          class="w-8 h-8 rounded-full bg-ivory dark:bg-stone-800 text-stone-500 dark:text-stone-300 hover:bg-stone-200 dark:hover:bg-stone-700 flex items-center justify-center text-lg leading-none cursor-pointer transition">
+          ×
+        </button>
+      </div>
+
+      <!-- 微信赞赏 / 支付宝 切换标签 -->
+      <div class="px-5 pt-4">
+        <div class="grid grid-cols-2 gap-1.5 p-1 rounded-2xl bg-ivory dark:bg-stone-800/80 border border-warmborder/80 dark:border-warmborder-dark">
+          <button type="button" id="tipTabWechat" onclick="switchTipTab('wechat')"
+            class="py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            微信赞赏
+          </button>
+          <button type="button" id="tipTabAlipay" onclick="switchTipTab('alipay')"
+            class="py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer">
+            支付宝
+          </button>
+        </div>
+      </div>
+
+      <!-- 面板 A：微信赞赏码（方案 A 外链 ./wechat-tip.png） -->
+      <div id="tipPanelWechat" class="p-5 text-center space-y-3">
+        <div class="mx-auto w-56 h-56 rounded-2xl bg-white border border-warmborder p-2.5 flex items-center justify-center shadow-inner overflow-hidden">
+          <img id="wechatTipImg" src="./wechat-tip.png" alt="AlanLee 微信赞赏码"
+            onerror="window.onWechatImgError && window.onWechatImgError()"
+            class="w-full h-full object-contain rounded-xl" />
+          <div id="wechatTipFallback" class="hidden text-center px-3 space-y-1.5">
+            <div class="text-2xl">🍵</div>
+            <div class="text-xs font-semibold text-stone-700">微信赞赏码未加载</div>
+            <p class="text-[11px] text-stone-500 leading-relaxed">
+              请确认同目录下已放置 <code>wechat-tip.png</code>，或切换至支付宝打赏。
+            </p>
+          </div>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+          微信内可直接<strong>长按图片识别</strong>；手机浏览器可长按保存或截图后用微信扫码。
+        </p>
+      </div>
+
+      <!-- 面板 B：支付宝（优先 ./alipay-tip.png，未放图则自动由直达链接生成二维码） -->
+      <div id="tipPanelAlipay" class="hidden p-5 text-center space-y-3">
+        <div class="mx-auto w-56 h-56 rounded-2xl bg-white border border-warmborder p-3 flex items-center justify-center shadow-inner overflow-hidden">
+          <img id="alipayTipImg" src="./alipay-tip.png" alt="AlanLee 支付宝打赏码"
+            onerror="window.onAlipayImgError && window.onAlipayImgError()"
+            class="w-full h-full object-contain rounded-xl" />
+          <div id="alipayAutoQrWrap" class="hidden flex items-center justify-center"></div>
+        </div>
+        <div class="grid grid-cols-2 gap-2">
+          <a href="https://qr.alipay.com/fkx19656mw4jiipnnwclkd7?t=1796374143964" target="_blank" rel="noopener noreferrer"
+            class="py-2.5 px-3 rounded-xl bg-sky-600 hover:bg-sky-700 text-white text-xs font-semibold transition flex items-center justify-center">
+            打开支付宝打赏
+          </a>
+          <button type="button" onclick="copyAlipayLink()"
+            class="py-2.5 px-3 rounded-xl bg-ivory dark:bg-stone-800 border border-warmborder dark:border-warmborder-dark hover:bg-stone-200/70 dark:hover:bg-stone-700 text-stone-700 dark:text-stone-200 text-xs font-semibold transition cursor-pointer">
+            复制支付宝链接
+          </button>
+        </div>
+        <p class="text-xs text-stone-500 dark:text-stone-400 leading-relaxed">
+          手机端可直接点击上方按钮唤起支付宝，或使用支付宝扫描二维码。
+        </p>
+      </div>
+    </div>
   </div>
 
 <script>
@@ -1176,6 +1356,7 @@ function initUI() {
   setGender(null);
   document.getElementById('exportContainer').classList.add('hidden');
   document.getElementById('topActionBar').classList.add('hidden');
+  initAuthorContact();
 }
 
 function populateDayOptions(preserveVal) {
@@ -2579,7 +2760,8 @@ function renderCompactBaZi(res) {
 /* -------------------- 渲染五维心性根器 SVG 雷达图（放大清晰字号） -------------------- */
 function renderRadarChart(radar) {
   const isDark = document.documentElement.classList.contains('dark');
-  const cx = 150, cy = 142, maxR = 88;
+  // 加宽画布视野至 380x304，为左右两侧四字标签预留充裕安全边距，杜绝文字切边
+  const cx = 190, cy = 154, maxR = 84;
   const n = radar.length;
 
   const ptAt = (i, r) => {
@@ -2611,18 +2793,19 @@ function renderRadarChart(radar) {
 
   const dotsAndLabels = radar.map((item, i) => {
     const dp = dataPts[i];
-    const lp = ptAt(i, maxR + 25);
+    const lp = ptAt(i, maxR + 22);
     const anchor = Math.abs(lp.x - cx) < 10 ? 'middle' : (lp.x > cx ? 'start' : 'end');
-    const lx = anchor === 'start' ? lp.x - 4 : (anchor === 'end' ? lp.x + 4 : lp.x);
+    const lx = anchor === 'start' ? lp.x + 2 : (anchor === 'end' ? lp.x - 2 : lp.x);
+    const ly = i === 0 ? lp.y - 6 : lp.y;
     return `
       <circle cx="${dp.x.toFixed(1)}" cy="${dp.y.toFixed(1)}" r="4.8" fill="${strokeCol}" stroke="${isDark ? '#1E1C24' : '#FFFFFF'}" stroke-width="2" />
-      <text x="${lx.toFixed(1)}" y="${(lp.y - 3).toFixed(1)}" text-anchor="${anchor}" font-size="13" font-weight="700" fill="${labelFill}">${item.label}</text>
-      <text x="${lx.toFixed(1)}" y="${(lp.y + 13).toFixed(1)}" text-anchor="${anchor}" font-size="12" font-weight="700" fill="${valFill}">${item.score}分</text>
+      <text x="${lx.toFixed(1)}" y="${(ly - 2).toFixed(1)}" text-anchor="${anchor}" font-size="13.5" font-weight="700" fill="${labelFill}">${item.label}</text>
+      <text x="${lx.toFixed(1)}" y="${(ly + 15).toFixed(1)}" text-anchor="${anchor}" font-size="12.5" font-weight="700" fill="${valFill}">${item.score}分</text>
     `;
   }).join('');
 
   document.getElementById('radarChartWrap').innerHTML = `
-    <svg viewBox="0 0 300 284" class="w-full h-auto block select-none">
+    <svg viewBox="0 0 380 304" class="w-full h-auto block select-none overflow-visible">
       ${rings}
       ${axes}
       <polygon points="${polyStr}" fill="${fillCol}" stroke="${strokeCol}" stroke-width="2.4" stroke-linejoin="round" />
@@ -2655,18 +2838,18 @@ function renderBuddhistGuide(res) {
   `).join('');
 
   document.getElementById('overallAffinityBanner').innerHTML = `
-    <div class="p-4 sm:p-5 bg-zen-700 dark:bg-zen-900/90 text-white flex flex-col sm:flex-row sm:items-center gap-4">
-      <div class="flex items-center gap-4 shrink-0">
-        <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex flex-col items-center justify-center">
+    <div class="p-5 sm:p-6 bg-zen-700 dark:bg-zen-900/90 text-white space-y-4">
+      <div class="flex items-center gap-4">
+        <div class="w-20 h-20 rounded-2xl bg-white/15 border border-white/25 flex flex-col items-center justify-center shrink-0">
           <span class="font-serif text-3xl font-bold leading-none text-sandal-100">${guide.overallScore}</span>
           <span class="text-xs opacity-90 mt-1">综合总评</span>
         </div>
-        <div>
-          <div class="text-xs text-zen-100/85">结合累世底色与当下因缘核定</div>
-          <div class="font-serif text-xl sm:text-2xl font-bold text-white mt-0.5">${guide.overallEval.level}</div>
+        <div class="min-w-0 flex-1">
+          <div class="text-xs sm:text-sm text-zen-100/85">结合累世底色与当下因缘核定</div>
+          <div class="font-serif text-xl sm:text-2xl font-bold text-white leading-snug mt-0.5">${guide.overallEval.level}</div>
         </div>
       </div>
-      <p class="text-sm sm:text-base text-zen-50/95 leading-7 sm:border-l sm:border-white/20 sm:pl-4">
+      <p class="text-sm sm:text-base text-zen-50/95 leading-7 pt-3.5 border-t border-white/15">
         ${guide.overallEval.note}
       </p>
     </div>
@@ -3000,6 +3183,146 @@ function resetAll() {
 
   document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
   showToast('已清空重置，可输入新的生辰重新观照');
+}
+
+/* ============================================================================
+ * 九、防爬虫作者联系邮箱、打赏弹窗与支付宝二维码兜底生成
+ * ============================================================================ */
+
+const ALIPAY_TIP_URL = 'https://qr.alipay.com/fkx19656mw4jiipnnwclkd7?t=1796374143964';
+let alipayQrRendered = false;
+
+function getAuthorEmail() {
+  const parts = ['loveralanlee', 'qq', 'com'];
+  return parts[0] + '@' + parts[1] + '.' + parts[2];
+}
+
+function initAuthorContact() {
+  const email = getAuthorEmail();
+  const displayEl = document.getElementById('authorEmailDisplay');
+  const linkEl = document.getElementById('authorEmailLink');
+  if (displayEl) displayEl.textContent = email;
+  if (linkEl) linkEl.href = 'mailto:' + email + '?subject=' + encodeURIComponent('Vikivi Manase · 使用反馈 / 八字咨询洽询');
+
+  const wxImg = document.getElementById('wechatTipImg');
+  if (wxImg && wxImg.complete && wxImg.naturalWidth === 0) onWechatImgError();
+  const aliImg = document.getElementById('alipayTipImg');
+  if (aliImg && aliImg.complete && aliImg.naturalWidth === 0) onAlipayImgError();
+
+  document.addEventListener('keydown', (e) => {
+    if (e.key === 'Escape') closeTipModal();
+  });
+}
+
+function copyTextHelper(text, okMsg, failMsg) {
+  const fallback = () => {
+    try {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.setAttribute('readonly', '');
+      ta.style.position = 'fixed';
+      ta.style.left = '-9999px';
+      document.body.appendChild(ta);
+      ta.focus();
+      ta.select();
+      const ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      showToast(ok ? okMsg : failMsg);
+    } catch (e) {
+      showToast(failMsg);
+    }
+  };
+  if (navigator.clipboard && window.isSecureContext) {
+    navigator.clipboard.writeText(text)
+      .then(() => showToast(okMsg))
+      .catch(() => fallback());
+  } else {
+    fallback();
+  }
+}
+
+function copyAuthorEmail() {
+  const email = getAuthorEmail();
+  copyTextHelper(email, '已复制邮箱：' + email, '请手动选中并复制联系邮箱');
+}
+
+function copyAlipayLink() {
+  copyTextHelper(ALIPAY_TIP_URL, '已复制支付宝打赏链接', '复制失败，可直接点击「打开支付宝打赏」');
+}
+
+function onWechatImgError() {
+  const img = document.getElementById('wechatTipImg');
+  const fb = document.getElementById('wechatTipFallback');
+  if (img) img.classList.add('hidden');
+  if (fb) fb.classList.remove('hidden');
+}
+
+function onAlipayImgError() {
+  const img = document.getElementById('alipayTipImg');
+  const qrWrap = document.getElementById('alipayAutoQrWrap');
+  if (img) img.classList.add('hidden');
+  if (qrWrap) qrWrap.classList.remove('hidden');
+  renderAlipayAutoQr();
+}
+
+function onQrLibReady() {
+  const qrWrap = document.getElementById('alipayAutoQrWrap');
+  if (qrWrap && !qrWrap.classList.contains('hidden')) {
+    renderAlipayAutoQr();
+  }
+}
+
+function renderAlipayAutoQr() {
+  if (alipayQrRendered || typeof QRCode === 'undefined') return;
+  const qrWrap = document.getElementById('alipayAutoQrWrap');
+  if (!qrWrap) return;
+  qrWrap.innerHTML = '';
+  try {
+    new QRCode(qrWrap, {
+      text: ALIPAY_TIP_URL,
+      width: 192,
+      height: 192,
+      colorDark: '#1c1917',
+      colorLight: '#ffffff',
+      correctLevel: QRCode.CorrectLevel.M
+    });
+    alipayQrRendered = true;
+  } catch (e) {
+    console.error(e);
+  }
+}
+
+function openTipModal(defaultTab = 'wechat') {
+  const modal = document.getElementById('tipModal');
+  if (!modal) return;
+  modal.classList.remove('hidden');
+  switchTipTab(defaultTab);
+}
+
+function closeTipModal() {
+  const modal = document.getElementById('tipModal');
+  if (modal) modal.classList.add('hidden');
+}
+
+function switchTipTab(tab) {
+  const isWechat = tab === 'wechat';
+  const wxBtn = document.getElementById('tipTabWechat');
+  const aliBtn = document.getElementById('tipTabAlipay');
+  const activeCls = 'bg-zen-600 text-white shadow-sm';
+  const inactiveCls = 'text-stone-600 dark:text-stone-300 hover:bg-white/60 dark:hover:bg-stone-700/60';
+
+  wxBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ' + (isWechat ? activeCls : inactiveCls);
+  aliBtn.className = 'py-2 rounded-xl text-xs sm:text-sm font-semibold transition cursor-pointer ' + (!isWechat ? activeCls : inactiveCls);
+
+  document.getElementById('tipPanelWechat').classList.toggle('hidden', !isWechat);
+  document.getElementById('tipPanelAlipay').classList.toggle('hidden', isWechat);
+
+  if (!isWechat) {
+    const aliImg = document.getElementById('alipayTipImg');
+    if (aliImg && aliImg.classList.contains('hidden')) {
+      renderAlipayAutoQr();
+    }
+  }
 }
 
 window.addEventListener('DOMContentLoaded', initUI);

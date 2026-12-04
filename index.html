@@ -497,27 +497,10 @@
         Vikivi Manase · 四柱因缘与佛学修心指南 · Designed by AlanLee
       </div>
 
-      <!-- ==================== 底部操作按钮 ==================== -->
-      <div class="no-print space-y-3 pt-1 pb-4">
-        <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
-          <button type="button" id="saveImgBtn" onclick="exportLongImage()"
-            class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-widest text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all cursor-pointer">
-            一键保存修心长图
-          </button>
-          <button type="button" onclick="copyBriefReport()"
-            class="w-full py-3.5 rounded-2xl bg-sandal-50 dark:bg-sandal-700/25 hover:bg-sandal-100 dark:hover:bg-sandal-700/40 border border-sandal-200 dark:border-sandal-700 text-stone-800 dark:text-sandal-100 font-semibold tracking-widest text-base active:scale-[0.99] transition-all cursor-pointer">
-            复制文字版简报
-          </button>
-        </div>
-        <button type="button" onclick="resetAll()"
-          class="w-full py-3 rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-ivory dark:hover:bg-stone-800 text-sm sm:text-base font-medium transition cursor-pointer">
-          清空重置，测算下一位
-        </button>
-      </div>
     </div>
 
     <!-- ==================== 关于 Vikivi Manase、意见反馈与打赏作者（导出长图时自动隐藏） ==================== -->
-    <section id="aboutSupportSection" class="no-print mt-8 soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-5 sm:p-6 space-y-5">
+    <section id="aboutSupportSection" class="no-print mt-6 soft-card bg-card dark:bg-card-dark rounded-3xl border border-warmborder dark:border-warmborder-dark p-5 sm:p-6 space-y-5">
       <!-- 顶部标题 -->
       <div class="flex flex-wrap items-start justify-between gap-3">
         <div>
@@ -611,6 +594,24 @@
         </div>
       </div>
     </section>
+
+    <!-- ==================== 底部操作按钮（测算后显示，位于关于与打赏卡片下方） ==================== -->
+    <div id="bottomActionBar" class="no-print hidden space-y-3 mt-6 pb-4">
+      <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+        <button type="button" id="saveImgBtn" onclick="exportLongImage()"
+          class="w-full py-3.5 rounded-2xl bg-gradient-to-r from-zen-600 to-zen-700 hover:from-zen-700 hover:to-zen-800 text-white font-semibold tracking-widest text-base shadow-md shadow-zen-700/20 active:scale-[0.99] transition-all cursor-pointer">
+          一键保存修心长图
+        </button>
+        <button type="button" onclick="copyBriefReport()"
+          class="w-full py-3.5 rounded-2xl bg-sandal-50 dark:bg-sandal-700/25 hover:bg-sandal-100 dark:hover:bg-sandal-700/40 border border-sandal-200 dark:border-sandal-700 text-stone-800 dark:text-sandal-100 font-semibold tracking-widest text-base active:scale-[0.99] transition-all cursor-pointer">
+          复制文字版简报
+        </button>
+      </div>
+      <button type="button" onclick="resetAll()"
+        class="w-full py-3 rounded-2xl bg-card dark:bg-card-dark border border-warmborder dark:border-warmborder-dark text-stone-700 dark:text-stone-200 hover:bg-ivory dark:hover:bg-stone-800 text-sm sm:text-base font-medium transition cursor-pointer">
+        清空重置，测算下一位
+      </button>
+    </div>
 
     <footer class="no-print text-center text-xs sm:text-sm text-stone-400 dark:text-stone-500 py-5">
       Vikivi Manase · Designed by AlanLee · 传统文化与修心参考 · 纯前端本地演算
@@ -1356,6 +1357,7 @@ function initUI() {
   setGender(null);
   document.getElementById('exportContainer').classList.add('hidden');
   document.getElementById('topActionBar').classList.add('hidden');
+  document.getElementById('bottomActionBar').classList.add('hidden');
   initAuthorContact();
 }
 
@@ -2638,6 +2640,7 @@ function runCalculation() {
 
     document.getElementById('exportContainer').classList.remove('hidden');
     document.getElementById('topActionBar').classList.remove('hidden');
+    document.getElementById('bottomActionBar').classList.remove('hidden');
     document.getElementById('emptyGuideHint').classList.add('hidden');
 
     renderCompactBaZi(APP_STATE.lastResult);
@@ -3179,6 +3182,7 @@ function resetAll() {
   document.getElementById('dstNoticeBox').classList.add('hidden');
   document.getElementById('exportContainer').classList.add('hidden');
   document.getElementById('topActionBar').classList.add('hidden');
+  document.getElementById('bottomActionBar').classList.add('hidden');
   document.getElementById('emptyGuideHint').classList.remove('hidden');
 
   document.getElementById('inputSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
